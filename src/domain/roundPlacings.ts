@@ -1,7 +1,7 @@
 import type { DisciplineKey, DisciplineState } from './types';
 import { resolveCompletedDiscipline } from './disciplineResults';
 import { resolveFinalsRef } from './finalsSeeding';
-import { PLACING_REFS } from './placingRefs';
+import { getPlacingRefs } from './placingRefs';
 import { formatOrdinal, parsePlacementLabel } from '../hooks/useFinalResults';
 import type { FinalResult } from './csvExport';
 import { NO_TIEBREAKS } from '../hooks/groupOrder';
@@ -55,7 +55,7 @@ export function usesEnteredPlacings(state: DisciplineState): boolean {
 /**
  * Every team's final place in a finished discipline, best first, with
  * unplaced teams last. Finals decide most places; the rest come from the
- * spreadsheet's group-position refs (PLACING_REFS). An official's place
+ * spreadsheet's group-position refs (getPlacingRefs). An official's place
  * overrides both and fills any gap. A results-only or stopped-early
  * discipline uses the entered places. Null until the discipline is complete.
  */
@@ -80,7 +80,7 @@ export function computeRoundPlacings(state: DisciplineState): TeamPlacing[] | nu
     computed.set(awaySlot, { place: awayWon ? winnerPlace : loserPlace, source: 'final' });
   }
 
-  for (const { place, ref } of PLACING_REFS[state.teamCount] ?? []) {
+  for (const { place, ref } of getPlacingRefs(state.teamCount, state.formatVersion)) {
     const slot = resolveFinalsRef(ref, completed.r2Standings, completed.r1Standings, NO_TIEBREAKS);
     if (slot !== null && !computed.has(slot)) computed.set(slot, { place, source: 'group' });
   }

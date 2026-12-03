@@ -3,7 +3,7 @@
 // Round 2 follow the event's race order option (Standard, Ladies/Board mixed
 // or Northern); Finals always run Board, Ladies, Mixed.
 import type { DisciplineKey, DisciplineState, RaceMatchup } from './types';
-import { getCheatSheet } from './cheatSheets';
+import { cheatSheetFor, getCheatSheet } from './cheatSheets';
 import { getRaceOrderBlocks } from './cheatSheets/raceOrderBlocks';
 import { isResultsOnly } from './roundPlacings';
 import { DEFAULT_RACE_ORDER, type RaceOrderOption } from './raceOrderOption';
@@ -144,12 +144,12 @@ export function orderCombinedRaces(
   return DEFAULT_COMBINED_ROUNDS.flatMap((round) => orderRoundRaces(round, ids, option, blocks));
 }
 
-/** Disciplines with a race schedule: at least 4 teams and not results-only. */
+/** Disciplines with a race schedule: a race sheet for their team count and not results-only. */
 function scheduledDisciplines(
   disciplines: Record<DisciplineKey, DisciplineState>,
 ): [DisciplineKey, DisciplineState][] {
   return (Object.entries(disciplines) as [DisciplineKey, DisciplineState][]).filter(
-    ([, state]) => state.teamCount >= 4 && !isResultsOnly(state),
+    ([, state]) => cheatSheetFor(state) !== null && !isResultsOnly(state),
   );
 }
 
@@ -159,7 +159,7 @@ export function raceOrderBlocksFor(
 ): RaceBlocksByDiscipline {
   const result: RaceBlocksByDiscipline = {};
   for (const [discipline, state] of scheduledDisciplines(disciplines)) {
-    const blocks = getRaceOrderBlocks(state.teamCount);
+    const blocks = getRaceOrderBlocks(state.teamCount, state.formatVersion);
     if (blocks) result[discipline] = { r1: blocks.r1, r2: blocks.r2 };
   }
   return result;
@@ -174,7 +174,7 @@ export function r1RacesByDiscipline(
 ): Partial<Record<DisciplineKey, readonly RaceMatchup[]>> {
   const result: Partial<Record<DisciplineKey, readonly RaceMatchup[]>> = {};
   for (const [discipline, state] of scheduledDisciplines(disciplines)) {
-    result[discipline] = getCheatSheet(state.teamCount).roundOneRaces;
+    result[discipline] = getCheatSheet(state.teamCount, state.formatVersion).roundOneRaces;
   }
   return result;
 }
@@ -188,7 +188,7 @@ export function scheduledRaceIds(
 ): RaceIdsByDiscipline {
   const result: RaceIdsByDiscipline = {};
   for (const [discipline, state] of scheduledDisciplines(disciplines)) {
-    const structure = getCheatSheet(state.teamCount);
+    const structure = getCheatSheet(state.teamCount, state.formatVersion);
     result[discipline] = {
       r1: structure.roundOneRaces.map((r) => `r1-${r.raceNum}`),
       r2: (structure.roundTwoGroups ?? []).flatMap((g) =>

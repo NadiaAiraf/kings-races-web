@@ -1,5 +1,6 @@
 // Test fixture: a whole discipline played out with the real cheat sheets.
 import type { DisciplineState, Score, TeamStanding } from '../types';
+import type { FormatVersion } from '../formatVersion';
 import { assignSlots } from '../assignSlots';
 import { getCheatSheet } from '../cheatSheets';
 import { calculateAllGroupStandings } from '../groupCalculations';
@@ -16,10 +17,17 @@ const homeWins = (raceId: string, homeSlot: number, awaySlot: number): Score => 
   awayOutcome: 'loss',
 });
 
-/** A complete discipline of `count` teams where the home team wins every race. */
-export function playedDiscipline(count: number, overrides: Partial<DisciplineState> = {}): DisciplineState {
-  const teams = assignSlots(Array.from({ length: count }, (_, i) => `Team ${i + 1}`));
-  const structure = getCheatSheet(count);
+/**
+ * A complete discipline of `count` teams where the home team wins every race,
+ * on the v1.4 race sheets unless `version` says otherwise.
+ */
+export function playedDiscipline(
+  count: number,
+  overrides: Partial<DisciplineState> = {},
+  version: FormatVersion = 'v1.4'
+): DisciplineState {
+  const teams = assignSlots(Array.from({ length: count }, (_, i) => `Team ${i + 1}`), version);
+  const structure = getCheatSheet(count, version);
   const scores: Score[] = structure.roundOneRaces.map((r) =>
     homeWins(`r1-${r.raceNum}`, r.homeSlot, r.awaySlot)
   );
@@ -56,6 +64,7 @@ export function playedDiscipline(count: number, overrides: Partial<DisciplineSta
     placings: {},
     notes: {},
     tiebreakRaces: {},
+    ...(version === 'v2' && { formatVersion: version }),
     ...overrides,
   };
 }

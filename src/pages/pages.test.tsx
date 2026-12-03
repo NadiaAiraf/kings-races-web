@@ -197,6 +197,7 @@ const roundOne: EventDetail = {
   date: '2026-11-14',
   round: null,
   disciplines: createInitialDisciplines(),
+  formatVersion: 'v1.4',
 };
 
 const SEASONS: Season[] = [

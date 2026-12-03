@@ -1,6 +1,6 @@
 // Card data for the All races view, shared by the per-discipline sections and
 // the interleaved list of a non-standard race order.
-import { getCheatSheet } from '../../domain/cheatSheets';
+import { cheatSheetFor, getCheatSheet } from '../../domain/cheatSheets';
 import type { R2State } from '../../hooks/useR2State';
 import type { DisciplineState, Score, TournamentStructure } from '../../domain/types';
 
@@ -29,7 +29,7 @@ export function roundOneGroupLabel(structure: TournamentStructure, homeSlot: num
 export function roundOneCardSpecs(state: DisciplineState): CardSpec[] {
   const names = new Map(state.teams.map((t) => [t.slot, t.name]));
   const scores = new Map(state.scores.map((s) => [s.raceId, s]));
-  const structure = getCheatSheet(state.teamCount);
+  const structure = getCheatSheet(state.teamCount, state.formatVersion);
   return structure.roundOneRaces.map((race) => {
     const raceId = `r1-${race.raceNum}`;
     return {
@@ -62,7 +62,7 @@ export function roundTwoCardSpecs(r2State: R2State): CardSpec[] {
 
 /** Whether a discipline's Round 2 cards are shown: its format has Round 2 and it has started. */
 export function hasRoundTwoStarted(state: DisciplineState, r2State: R2State | null): r2State is R2State {
-  if (state.teamCount < 4 || !getCheatSheet(state.teamCount).roundTwoGroups?.length) return false;
+  if (!cheatSheetFor(state)?.roundTwoGroups?.length) return false;
   const started = state.phase === 'round-two' || (r2State?.scoredR2Races ?? 0) > 0;
   return started && r2State !== null;
 }

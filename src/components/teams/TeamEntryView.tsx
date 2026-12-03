@@ -17,13 +17,13 @@ interface TeamEntryViewProps {
 }
 
 export function TeamEntryView({ discipline }: TeamEntryViewProps) {
-  const { teams, teamCount, scores, phase } = useDisciplineState(discipline);
+  const { teams, teamCount, scores, phase, formatVersion } = useDisciplineState(discipline);
   const setTeams = useEventStore((s) => s.setTeams);
   const canEdit = useCanEdit();
   const seedingOrder = useSeedingOrder(discipline);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const { max } = getValidTeamCountRange(discipline);
+  const { min, max } = getValidTeamCountRange(discipline, formatVersion);
   const atLimit = teamCount >= max;
   // A finished discipline (including one entered without races) is locked too.
   const hasScores = scores.length > 0 || phase === 'complete';
@@ -41,10 +41,10 @@ export function TeamEntryView({ discipline }: TeamEntryViewProps) {
     (name: string) => {
       if (atLimit) return;
       const allNames = [...teams.map((t) => t.name), name];
-      const newTeams = assignSlots(allNames);
+      const newTeams = assignSlots(allNames, formatVersion);
       setTeams(discipline, newTeams);
     },
-    [teams, atLimit, discipline, setTeams]
+    [teams, atLimit, discipline, setTeams, formatVersion]
   );
 
   const handleDelete = useCallback(
@@ -54,13 +54,13 @@ export function TeamEntryView({ discipline }: TeamEntryViewProps) {
       const remainingNames = teams
         .filter((t) => t.slot !== slot)
         .map((t) => t.name);
-      const newTeams = assignSlots(remainingNames);
+      const newTeams = assignSlots(remainingNames, formatVersion);
       setTeams(discipline, newTeams);
       if (removed) {
         setToastMessage(`Removed: ${removed.name}`);
       }
     },
-    [teams, hasScores, discipline, setTeams]
+    [teams, hasScores, discipline, setTeams, formatVersion]
   );
 
   // Entry order is seed order, so moving a team re-seeds it.
@@ -71,14 +71,14 @@ export function TeamEntryView({ discipline }: TeamEntryViewProps) {
       const target = index + direction;
       if (target < 0 || target >= names.length) return;
       [names[index], names[target]] = [names[target], names[index]];
-      setTeams(discipline, assignSlots(names));
+      setTeams(discipline, assignSlots(names, formatVersion));
     },
-    [teams, hasScores, discipline, setTeams]
+    [teams, hasScores, discipline, setTeams, formatVersion]
   );
 
   const handleCarryOver = useCallback(
-    (names: string[]) => setTeams(discipline, assignSlots(names)),
-    [discipline, setTeams]
+    (names: string[]) => setTeams(discipline, assignSlots(names, formatVersion)),
+    [discipline, setTeams, formatVersion]
   );
 
   const resetDiscipline = useEventStore((s) => s.resetDiscipline);
@@ -111,8 +111,8 @@ export function TeamEntryView({ discipline }: TeamEntryViewProps) {
         />
       )}
       <p className="text-sm text-slate-500">{teamCount} teams entered</p>
-      {teamCount < 4 && teamCount > 0 && (
-        <p className="text-sm text-amber-600 dark:text-amber-400">Minimum 4 teams required</p>
+      {teamCount < min && teamCount > 0 && (
+        <p className="text-sm text-amber-600 dark:text-amber-400">Minimum {min} teams required</p>
       )}
       <TeamList
         teams={teams}

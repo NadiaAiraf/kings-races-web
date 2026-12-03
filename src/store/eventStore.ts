@@ -149,13 +149,20 @@ export const useEventStore = create<EventStoreState & EventStoreActions>()(
         };
       }),
 
+    // Keeps the round's race sheet version, which belongs to the event doc.
     resetDiscipline: (discipline: DisciplineKey) =>
-      set((state) => ({
-        disciplines: {
-          ...state.disciplines,
-          [discipline]: createInitialDisciplineState(),
-        },
-      })),
+      set((state) => {
+        const { formatVersion } = state.disciplines[discipline];
+        return {
+          disciplines: {
+            ...state.disciplines,
+            [discipline]: {
+              ...createInitialDisciplineState(),
+              ...(formatVersion && { formatVersion }),
+            },
+          },
+        };
+      }),
 
     resetEvent: () => set(createInitialState()),
   })

@@ -2,7 +2,7 @@ import type { DisciplineState, Score, TeamStanding, TournamentStructure } from '
 import type { ResolvedFinalsMatchup } from './finalsSeeding';
 import { calculateAllGroupStandings } from './groupCalculations';
 import { calculateGroupStandings } from './scoring';
-import { getCheatSheet } from './cheatSheets';
+import { cheatSheetFor } from './cheatSheets';
 import { resolveAllFinalsMatchups, areAllFinalsScored } from './finalsSeeding';
 import { resolveR2GroupTeams } from './r2Seeding';
 import { NO_TIEBREAKS, orderStandings, r2TiebreakKey } from '../hooks/groupOrder';
@@ -25,9 +25,7 @@ export function resolveCompletedDiscipline(
   disciplineState: DisciplineState
 ): CompletedDiscipline | null {
   if (disciplineState.phase !== 'complete') return null;
-  if (disciplineState.teamCount < 4) return null;
-
-  const structure = getCheatSheet(disciplineState.teamCount);
+  const structure = cheatSheetFor(disciplineState);
   if (!structure) return null;
 
   // Build R1 standings (filter to r1-* scores only)

@@ -1,3 +1,6 @@
+import type { FormatVersion } from '../formatVersion';
+import { RACE_ORDER_BLOCKS_V2 } from './v2';
+
 /**
  * Race order blocks per team count, from the "N Teams" sheets of
  * reference/cheat-sheets-v1.4.xlsx. The Race Order columns (col J for
@@ -51,6 +54,9 @@ export const RACE_ORDER_BLOCKS: Record<number, RaceOrderBlocks> = {
   31: { r1: [15, 15, 15], r2: [15, 15, 15] },
 };
 
-export function getRaceOrderBlocks(teamCount: number): RaceOrderBlocks | undefined {
-  return RACE_ORDER_BLOCKS[teamCount];
+export function getRaceOrderBlocks(
+  teamCount: number,
+  version: FormatVersion = 'v1.4',
+): RaceOrderBlocks | undefined {
+  return version === 'v2' ? RACE_ORDER_BLOCKS_V2[teamCount] : RACE_ORDER_BLOCKS[teamCount];
 }
