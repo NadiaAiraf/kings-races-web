@@ -197,6 +197,7 @@ const roundOne: EventDetail = {
   date: '2026-11-14',
   round: null,
   disciplines: createInitialDisciplines(),
+  formatVersion: 'v1.4',
 };
 
 const SEASONS: Season[] = [
@@ -754,7 +755,20 @@ describe('EventPage', () => {
     expect(screen.getByLabelText('Back to league').getAttribute('href')).toBe(
       '/seasons/2026-27/southern'
     );
-    expect(screen.getByText('Southern 26/27 · Sat 14 Nov 2026 · View only')).toBeTruthy();
+    expect(screen.getByText('Southern 26/27 · Sat 14 Nov 2026 · Race sheet v1.4 · View only')).toBeTruthy();
+  });
+
+  it('shows the race sheet version of a legacy round', () => {
+    renderAt('/events/e1', SIGNED_OUT);
+    act(() => repo.onEvent!(roundOne, ONLINE));
+    expect(screen.getByText(/Race sheet v1\.4/)).toBeTruthy();
+  });
+
+  it('shows the race sheet version of a v2 round', () => {
+    renderAt('/events/e1', APPROVED);
+    act(() => repo.onEvent!({ ...roundOne, formatVersion: 'v2' }, ONLINE));
+    expect(screen.getByText(/Race sheet v2/)).toBeTruthy();
+    expect(screen.queryByText(/Race sheet v1\.4/)).toBeNull();
   });
 
   it('shows a loading state until the first snapshot', () => {

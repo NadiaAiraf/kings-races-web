@@ -3,7 +3,7 @@ import { clsx } from 'clsx';
 import { ExpandableRaceCard } from './ExpandableRaceCard';
 import { DISCIPLINE_ACCENT } from '../shared/disciplineAccent';
 import { DISCIPLINE_LABELS } from '../../domain/csvExport';
-import { getCheatSheet } from '../../domain/cheatSheets';
+import { cheatSheetFor } from '../../domain/cheatSheets';
 import { isResultsOnly, isStoppedEarly } from '../../domain/roundPlacings';
 import { COMBINED_ROUND_LABELS, combinedRaceKey, type CombinedRound } from '../../domain/combinedRaceOrder';
 import type { R2State } from '../../hooks/useR2State';
@@ -145,7 +145,7 @@ export function AllRacesDisciplineSection({
   }
 
   function roundOne(): ReactNode {
-    if (state.teamCount < 4) return note('No teams entered yet.');
+    if (!cheatSheetFor(state)) return note('No teams entered yet.');
     if (isResultsOnly(state)) return note('Results entered after the event. No races recorded.');
     return (
       <>
@@ -156,8 +156,8 @@ export function AllRacesDisciplineSection({
   }
 
   function roundTwo(): ReactNode {
-    const structure = getCheatSheet(state.teamCount);
-    if (!structure.roundTwoGroups?.length) return quiet('No Round 2 in this format.');
+    const structure = cheatSheetFor(state);
+    if (!structure?.roundTwoGroups?.length) return quiet('No Round 2 in this format.');
     if (hasRoundTwoStarted(state, r2State)) return roundTwoCardSpecs(r2State).map(renderCard);
     const count =
       structure.roundTwoRaceCount ?? structure.roundTwoGroups.reduce((n, g) => n + g.races.length, 0);
@@ -166,6 +166,16 @@ export function AllRacesDisciplineSection({
 
   function finals(): ReactNode {
     if (stoppedEarly) return note('Not raced: the round was stopped early.');
+    if (cheatSheetFor(state)?.finals.length === 0) {
+      // v2 9 teams: places come straight from Round 2.
+      if (finalsState?.finalsPhase === 'ready') {
+        return pointer(`Final standings ready to confirm on the ${label} tab.`);
+      }
+      if (finalsState?.finalsPhase === 'blocked-ties') {
+        return pointer(`Resolve tied standings on the ${label} tab before confirming the final standings.`);
+      }
+      return quiet('No finals in this format: places come from Round 2.');
+    }
     switch (finalsState?.finalsPhase) {
       case 'confirmed':
       case 'all-scored':

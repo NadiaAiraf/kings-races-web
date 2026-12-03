@@ -1,3 +1,6 @@
+import type { FormatVersion } from './formatVersion';
+import { PLACING_REFS_V2 } from './cheatSheets/v2';
+
 /**
  * Places decided without a final, from the FINAL RESULT block of each
  * "N Teams" sheet in reference/cheat-sheets-v1.4.xlsx. A ref names a group
@@ -105,3 +108,11 @@ export const PLACING_REFS: Record<number, ReadonlyArray<{ place: number; ref: st
     { place: 31, ref: 'Loser Group VII' },
   ],
 };
+
+/** Places decided without a final for a team count, from the version's sheet. */
+export function getPlacingRefs(
+  teamCount: number,
+  version: FormatVersion = 'v1.4',
+): ReadonlyArray<{ place: number; ref: string }> {
+  return (version === 'v2' ? PLACING_REFS_V2[teamCount] : PLACING_REFS[teamCount]) ?? [];
+}

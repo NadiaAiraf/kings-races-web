@@ -12,6 +12,7 @@ import { useRaceOrder } from '../../events/raceOrder';
 import { useR2State } from '../../hooks/useR2State';
 import { useFinalsState } from '../../hooks/useFinalsState';
 import { isResultsOnly, isStoppedEarly } from '../../domain/roundPlacings';
+import { cheatSheetFor } from '../../domain/cheatSheets';
 import {
   COMBINED_ROUND_LABELS,
   DEFAULT_COMBINED_ORDER,
@@ -200,7 +201,7 @@ export function AllRacesListView({ onOpenDiscipline }: AllRacesListViewProps) {
   function shownFor(round: CombinedRound): readonly DisciplineKey[] {
     return disciplineOrderFor(round).filter((d) => {
       const state = disciplines[d];
-      return round === 'r1' || (state.teamCount >= 4 && !isResultsOnly(state));
+      return round === 'r1' || (cheatSheetFor(state) !== null && !isResultsOnly(state));
     });
   }
 

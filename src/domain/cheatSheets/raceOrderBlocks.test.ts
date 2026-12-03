@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { getCheatSheet } from './index';
 import { getRaceOrderBlocks } from './raceOrderBlocks';
 import { r2RunningOrder } from '../r2RaceOrder';
+import { RACE_ORDER_BLOCKS_V2 } from './v2';
 
 const sum = (sizes: readonly number[]) => sizes.reduce((n, s) => n + s, 0);
 const TEAM_COUNTS = Array.from({ length: 28 }, (_, i) => i + 4);
@@ -47,5 +48,27 @@ describe('race order blocks', () => {
   it('has nothing for unsupported team counts', () => {
     expect(getRaceOrderBlocks(3)).toBeUndefined();
     expect(getRaceOrderBlocks(32)).toBeUndefined();
+  });
+});
+
+describe('race order blocks by race sheet version', () => {
+  const V2_COUNTS = Array.from({ length: 28 }, (_, i) => i + 3);
+
+  it('defaults to the v1.4 constants', () => {
+    for (const n of TEAM_COUNTS) expect(getRaceOrderBlocks(n, 'v1.4')).toBe(getRaceOrderBlocks(n));
+  });
+
+  it.each(V2_COUNTS)('v2 blocks for %i teams add up to the race counts', (n) => {
+    const structure = getCheatSheet(n, 'v2');
+    const blocks = getRaceOrderBlocks(n, 'v2')!;
+    expect(blocks).toBe(RACE_ORDER_BLOCKS_V2[n]);
+    expect(sum(blocks.r1)).toBe(structure.roundOneRaces.length);
+    expect(sum(blocks.r2)).toBe(r2RunningOrder(structure).length);
+  });
+
+  it('uses the v2 sheet blocks: 3 teams one race a block, 17 teams uneven Round 2', () => {
+    expect(getRaceOrderBlocks(3, 'v2')).toEqual({ r1: [1, 1, 1, 1, 1, 1], r2: [] });
+    expect(getRaceOrderBlocks(17, 'v2')!.r2).toEqual([11, 9, 9]);
+    expect(getRaceOrderBlocks(31, 'v2')).toBeUndefined();
   });
 });

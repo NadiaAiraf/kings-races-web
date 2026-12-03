@@ -1,4 +1,5 @@
 import type { TournamentStructure } from './types';
+import { R2_RACE_ORDER_V2 } from './cheatSheets/v2';
 
 /**
  * The order Round 2 races are run in, from the Round 2 "Race Order" column
@@ -719,7 +720,8 @@ export interface R2RaceRef {
 }
 
 /**
- * Round 2 races of a structure in the order they are run. Falls back to one
+ * Round 2 races of a structure in the order they are run, from the v1.4 or
+ * v2 sheet order matching the structure's formatVersion. Falls back to one
  * group after another for a team count without a sheet order, and for any
  * race the sheet order does not name.
  */
@@ -737,7 +739,8 @@ export function r2RunningOrder(structure: TournamentStructure): R2RaceRef[] {
 
   const ordered: R2RaceRef[] = [];
   const placed = new Set<(typeof grouped)[number]>();
-  for (const [home, away] of R2_RACE_ORDER[structure.teamCount] ?? []) {
+  const sheetOrder = structure.formatVersion === 'v2' ? R2_RACE_ORDER_V2 : R2_RACE_ORDER;
+  for (const [home, away] of sheetOrder[structure.teamCount] ?? []) {
     const entry = byPair.get(unordered(home, away))?.find((e) => !placed.has(e));
     if (!entry) continue;
     placed.add(entry);

@@ -12,6 +12,12 @@ import type {
 } from '../domain/types';
 import { MAX_ROUNDS, isLeagueKey, type SeasonRound } from '../seasons/seasons';
 import { isRaceOrderOption, type RaceOrderOption } from '../domain/raceOrderOption';
+import {
+  NEW_ROUND_FORMAT_VERSION,
+  TEAM_COUNT_RANGE,
+  resolveFormatVersion,
+  type FormatVersion,
+} from '../domain/formatVersion';
 
 export { createInitialDisciplines, type EventDisciplines };
 
@@ -21,8 +27,12 @@ export { createInitialDisciplines, type EventDisciplines };
 // Must match the discipline keys allowed in firestore.rules.
 export const DISCIPLINE_KEYS: DisciplineKey[] = ['mixed', 'board', 'ladies'];
 
-/** Largest team count with a cheat sheet; more would crash every viewer. Must match firestore.rules. */
-const MAX_TEAMS = 31;
+/**
+ * Largest team count with a cheat sheet in any version, and so the largest
+ * place. Per round the cap is TEAM_COUNT_RANGE[version].max (31 for v1.4, 30
+ * for v2); more would crash every viewer. Must match firestore.rules.
+ */
+const MAX_TEAMS = Math.max(TEAM_COUNT_RANGE['v1.4'].max, TEAM_COUNT_RANGE.v2.max);
 
 // Must match firestore.rules (data.name.size() <= 100).
 export const MAX_EVENT_NAME_LENGTH = 100;
@@ -50,6 +60,12 @@ export interface EventDetail extends EventSummary {
    * and undefined means 'standard'. Values must match firestore.rules.
    */
   raceOrder?: RaceOrderOption;
+  /**
+   * The race sheets the round runs on. An absent field is a round created
+   * before v2 and reads as v1.4. Written once at create; values must match
+   * firestore.rules.
+   */
+  formatVersion: FormatVersion;
 }
 
 export interface NewEventInput {
@@ -144,12 +160,16 @@ export function toFirestoreDiscipline(state: DisciplineState): FirestoreDiscipli
  * entries are dropped and an impossible team count resets the discipline,
  * rather than crashing the domain functions for every viewer.
  */
-export function parseDiscipline(raw: unknown): DisciplineState {
-  const initial = createInitialDisciplineState();
+export function parseDiscipline(raw: unknown, version: FormatVersion = 'v1.4'): DisciplineState {
+  // Only a v2 discipline carries a version, so v1.4 state is unchanged.
+  const initial: DisciplineState = {
+    ...createInitialDisciplineState(),
+    ...(version === 'v2' && { formatVersion: version }),
+  };
   if (!isRecord(raw)) return initial;
 
   const teams = Array.isArray(raw.teams) ? raw.teams.filter(isTeam) : [];
-  if (teams.length > MAX_TEAMS) return initial;
+  if (teams.length > TEAM_COUNT_RANGE[version].max) return initial;
 
   // An entry is only trusted if its key matches its raceId, so a hand edit
   // cannot create duplicate results for one race.
@@ -192,15 +212,16 @@ export function parseDiscipline(raw: unknown): DisciplineState {
     placings: placings as Record<string, number>,
     notes,
     tiebreakRaces: tiebreakRaces as Record<string, number[]>,
+    ...(version === 'v2' && { formatVersion: version }),
   };
 }
 
-export function parseDisciplines(raw: unknown): EventDisciplines {
+export function parseDisciplines(raw: unknown, version: FormatVersion = 'v1.4'): EventDisciplines {
   const source = isRecord(raw) ? raw : {};
   return {
-    mixed: parseDiscipline(source.mixed),
-    board: parseDiscipline(source.board),
-    ladies: parseDiscipline(source.ladies),
+    mixed: parseDiscipline(source.mixed, version),
+    board: parseDiscipline(source.board, version),
+    ladies: parseDiscipline(source.ladies, version),
   };
 }
 
@@ -235,10 +256,12 @@ export function seasonRoundName(roundNumber: number, venue: string): string {
 
 export function parseEventDetail(id: string, raw: unknown): EventDetail {
   const data = isRecord(raw) ? raw : {};
+  const formatVersion = resolveFormatVersion(data.formatVersion);
   return {
     ...parseEventSummary(id, data),
-    disciplines: parseDisciplines(data.disciplines),
+    disciplines: parseDisciplines(data.disciplines, formatVersion),
     raceOrder: isRaceOrderOption(data.raceOrder) ? data.raceOrder : 'standard',
+    formatVersion,
   };
 }
 
@@ -261,6 +284,8 @@ export function buildNewEventDoc(input: NewEventInput, uid: string, serverTimest
     createdBy: uid,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
+    // Write-once: firestore.rules rejects any later change to it.
+    formatVersion: NEW_ROUND_FORMAT_VERSION,
     disciplines: {
       mixed: toFirestoreDiscipline(initial.mixed),
       board: toFirestoreDiscipline(initial.board),

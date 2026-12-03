@@ -1,4 +1,6 @@
 import type { TournamentStructure } from '../types';
+import { TEAM_COUNT_RANGE, type FormatVersion } from '../formatVersion';
+import { CHEAT_SHEETS_V2 } from './v2';
 import { TEAMS_4 } from './teams4';
 import { TEAMS_5 } from './teams5';
 import { TEAMS_6 } from './teams6';
@@ -59,16 +61,28 @@ const CHEAT_SHEETS: Record<number, TournamentStructure> = {
   31: TEAMS_31,
 };
 
-export function getCheatSheet(teamCount: number): TournamentStructure {
-  const sheet = CHEAT_SHEETS[teamCount];
+/** The race sheet for a team count; v1.4 unless a version is given. */
+export function getCheatSheet(teamCount: number, version: FormatVersion = 'v1.4'): TournamentStructure {
+  const sheet = version === 'v2' ? CHEAT_SHEETS_V2[teamCount] : CHEAT_SHEETS[teamCount];
   if (!sheet) {
+    const { min, max } = TEAM_COUNT_RANGE[version];
     throw new Error(
-      `No cheat sheet for ${teamCount} teams. Valid range: 4-31.`
+      `No ${version} cheat sheet for ${teamCount} teams. Valid range: ${min}-${max}.`
     );
   }
   return sheet;
 }
 
-export function isValidTeamCount(teamCount: number): boolean {
-  return teamCount >= 4 && teamCount <= 31 && Number.isInteger(teamCount);
+export function isValidTeamCount(teamCount: number, version: FormatVersion = 'v1.4'): boolean {
+  const { min, max } = TEAM_COUNT_RANGE[version];
+  return teamCount >= min && teamCount <= max && Number.isInteger(teamCount);
+}
+
+/**
+ * The race sheet of a discipline (its team count and version), or null when
+ * it has too few or too many teams for one.
+ */
+export function cheatSheetFor(state: { teamCount: number; formatVersion?: FormatVersion }): TournamentStructure | null {
+  const version = state.formatVersion ?? 'v1.4';
+  return isValidTeamCount(state.teamCount, version) ? getCheatSheet(state.teamCount, version) : null;
 }

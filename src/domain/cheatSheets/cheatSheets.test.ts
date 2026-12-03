@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { getCheatSheet, isValidTeamCount } from './index';
+import { cheatSheetFor, getCheatSheet, isValidTeamCount } from './index';
+import { CHEAT_SHEETS_V2 } from './v2';
 
 describe('cheat sheet lookup', () => {
   it('throws for team count below 4', () => {
@@ -111,5 +112,54 @@ describe('round 2 group integrity', () => {
         });
       }
     }
+  }
+});
+
+describe('cheat sheet lookup by race sheet version', () => {
+  it('defaults to v1.4: the same object as asking for v1.4', () => {
+    for (let n = 4; n <= 31; n++) expect(getCheatSheet(n)).toBe(getCheatSheet(n, 'v1.4'));
+  });
+
+  it('serves v2 for 3-30 teams', () => {
+    for (let n = 3; n <= 30; n++) {
+      expect(getCheatSheet(n, 'v2')).toBe(CHEAT_SHEETS_V2[n]);
+      expect(getCheatSheet(n, 'v2').formatVersion).toBe('v2');
+    }
+  });
+
+  it('throws outside the version range, naming the version and range', () => {
+    expect(() => getCheatSheet(3)).toThrow('No v1.4 cheat sheet for 3 teams. Valid range: 4-31.');
+    expect(() => getCheatSheet(31, 'v2')).toThrow('No v2 cheat sheet for 31 teams. Valid range: 3-30.');
+  });
+
+  it('validates team counts per version', () => {
+    expect(isValidTeamCount(3, 'v2')).toBe(true);
+    expect(isValidTeamCount(30, 'v2')).toBe(true);
+    expect(isValidTeamCount(31, 'v2')).toBe(false);
+    expect(isValidTeamCount(2, 'v2')).toBe(false);
+    expect(isValidTeamCount(3)).toBe(false);
+    expect(isValidTeamCount(31)).toBe(true);
+  });
+
+  it('cheatSheetFor picks the state version and is null without a sheet', () => {
+    expect(cheatSheetFor({ teamCount: 8 })).toBe(getCheatSheet(8));
+    expect(cheatSheetFor({ teamCount: 8, formatVersion: 'v2' })).toBe(CHEAT_SHEETS_V2[8]);
+    expect(cheatSheetFor({ teamCount: 3 })).toBeNull();
+    expect(cheatSheetFor({ teamCount: 3, formatVersion: 'v2' })).toBe(CHEAT_SHEETS_V2[3]);
+    expect(cheatSheetFor({ teamCount: 0, formatVersion: 'v2' })).toBeNull();
+    expect(cheatSheetFor({ teamCount: 31, formatVersion: 'v2' })).toBeNull();
+  });
+});
+
+describe('v2 cheat sheet structural integrity', () => {
+  for (let n = 3; n <= 30; n++) {
+    it(`${n} teams: R1 races use group slots and every team races`, () => {
+      const sheet = getCheatSheet(n, 'v2');
+      expect(sheet.teamCount).toBe(n);
+      expect(sheet.roundOneRaces.length).toBe(sheet.roundOneRaceCount);
+      const allSlots = new Set(sheet.groups.flatMap((g) => g.teamSlots));
+      const racing = new Set(sheet.roundOneRaces.flatMap((r) => [r.homeSlot, r.awaySlot]));
+      expect(racing).toEqual(allSlots);
+    });
   }
 });

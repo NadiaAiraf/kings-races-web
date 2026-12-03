@@ -1,0 +1,10675 @@
+{
+ "10": {
+  "finals": [
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     7,
+     10,
+     6
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     8,
+     5
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     9,
+     4
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 7,
+    "ref": "Winner Group III"
+   },
+   {
+    "place": 8,
+    "ref": "Second Group III"
+   },
+   {
+    "place": 9,
+    "ref": "Third Group III"
+   },
+   {
+    "place": 10,
+    "ref": "Fourth Group III"
+   }
+  ],
+  "r1Blocks": [
+   4,
+   4,
+   4
+  ],
+  "r1Races": [
+   [
+    1,
+    7
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    4,
+    3
+   ]
+  ],
+  "r2Blocks": [
+   4,
+   4,
+   4
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Second B",
+      "letter": "C",
+      "positionCode": "B2"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "D",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Second A",
+      "letter": "E",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "F",
+      "positionCode": "C2"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "G",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third B",
+      "letter": "H",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third C",
+      "letter": "I",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Fourth A",
+      "letter": "J",
+      "positionCode": "A4"
+     }
+    ],
+    "groupNum": "III"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "J",
+    "G"
+   ],
+   [
+    "C",
+    "A"
+   ],
+   [
+    "F",
+    "D"
+   ],
+   [
+    "G",
+    "I"
+   ],
+   [
+    "J",
+    "H"
+   ]
+  ]
+ },
+ "11": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group II",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     7,
+     11,
+     6
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     8,
+     10,
+     5
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     9,
+     4
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 9,
+    "ref": "Winner Group III"
+   },
+   {
+    "place": 10,
+    "ref": "Second Group III"
+   },
+   {
+    "place": 11,
+    "ref": "Third Group III"
+   }
+  ],
+  "r1Blocks": [
+   5,
+   5,
+   5
+  ],
+  "r1Races": [
+   [
+    1,
+    7
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    10,
+    5
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    4,
+    3
+   ]
+  ],
+  "r2Blocks": [
+   5,
+   5,
+   5
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Second B",
+      "letter": "C",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Third A",
+      "letter": "D",
+      "positionCode": "A3"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "E",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Second A",
+      "letter": "F",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "G",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Third B",
+      "letter": "H",
+      "positionCode": "B3"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third C",
+      "letter": "I",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Fourth A",
+      "letter": "J",
+      "positionCode": "A4"
+     },
+     {
+      "label": "Fourth B",
+      "letter": "K",
+      "positionCode": "B4"
+     }
+    ],
+    "groupNum": "III"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "H",
+    "E"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "E",
+    "G"
+   ],
+   [
+    "H",
+    "F"
+   ],
+   [
+    "K",
+    "I"
+   ]
+  ]
+ },
+ "12": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group II",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     9,
+     8
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     10,
+     7
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     11,
+     6
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     12,
+     5
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 9,
+    "ref": "Winner Group III"
+   },
+   {
+    "place": 10,
+    "ref": "Second Group III"
+   },
+   {
+    "place": 11,
+    "ref": "Third Group III"
+   },
+   {
+    "place": 12,
+    "ref": "Fourth Group III"
+   }
+  ],
+  "r1Blocks": [
+   4,
+   4,
+   4
+  ],
+  "r1Races": [
+   [
+    1,
+    9
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    9,
+    8
+   ],
+   [
+    10,
+    7
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    5,
+    4
+   ]
+  ],
+  "r2Blocks": [
+   6,
+   6,
+   6
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Second B",
+      "letter": "B",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Winner C",
+      "letter": "C",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Second D",
+      "letter": "D",
+      "positionCode": "D2"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "E",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "F",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Second A",
+      "letter": "G",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "H",
+      "positionCode": "C2"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "I",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third B",
+      "letter": "J",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third C",
+      "letter": "K",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third D",
+      "letter": "L",
+      "positionCode": "D3"
+     }
+    ],
+    "groupNum": "III"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "H",
+    "E"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "L",
+    "I"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "E",
+    "G"
+   ],
+   [
+    "H",
+    "F"
+   ],
+   [
+    "I",
+    "K"
+   ],
+   [
+    "L",
+    "J"
+   ]
+  ]
+ },
+ "13": {
+  "finals": [
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     7,
+     13,
+     12,
+     6
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     8,
+     11,
+     5
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     9,
+     10,
+     4
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 13,
+    "ref": "Fourth Group IV"
+   }
+  ],
+  "r1Blocks": [
+   8,
+   7,
+   7
+  ],
+  "r1Races": [
+   [
+    1,
+    7
+   ],
+   [
+    13,
+    12
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    11,
+    5
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    12,
+    7
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    13,
+    1
+   ]
+  ],
+  "r2Blocks": [
+   5,
+   5,
+   5
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Second B",
+      "letter": "C",
+      "positionCode": "B2"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "D",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Second A",
+      "letter": "E",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "F",
+      "positionCode": "C2"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "G",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "H",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Fourth B",
+      "letter": "I",
+      "positionCode": "B4"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "J",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Fourth A",
+      "letter": "K",
+      "positionCode": "A4"
+     },
+     {
+      "label": "Fourth C",
+      "letter": "L",
+      "positionCode": "C4"
+     },
+     {
+      "label": "Fifth A",
+      "letter": "M",
+      "positionCode": "A5"
+     }
+    ],
+    "groupNum": "IV"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "L",
+    "M"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "M",
+    "J"
+   ],
+   [
+    "C",
+    "A"
+   ],
+   [
+    "F",
+    "D"
+   ],
+   [
+    "I",
+    "G"
+   ],
+   [
+    "J",
+    "L"
+   ],
+   [
+    "M",
+    "K"
+   ]
+  ]
+ },
+ "14": {
+  "finals": [
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Fourth Group II",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     9,
+     14,
+     8
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     10,
+     13,
+     7
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     11,
+     6
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     12,
+     5
+    ]
+   }
+  ],
+  "places": [],
+  "r1Blocks": [
+   6,
+   6,
+   6
+  ],
+  "r1Races": [
+   [
+    1,
+    9
+   ],
+   [
+    14,
+    8
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    13,
+    7
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    9,
+    14
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    1,
+    14
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    5,
+    4
+   ]
+  ],
+  "r2Blocks": [
+   6,
+   6,
+   6
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Second B",
+      "letter": "C",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "D",
+      "positionCode": "D2"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "E",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "F",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Second A",
+      "letter": "G",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "H",
+      "positionCode": "C2"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "I",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "J",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Fourth B",
+      "letter": "K",
+      "positionCode": "B4"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "L",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "M",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Fourth A",
+      "letter": "N",
+      "positionCode": "A4"
+     }
+    ],
+    "groupNum": "IV"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "L",
+    "M"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "H",
+    "E"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "B",
+    "D"
+   ],
+   [
+    "E",
+    "G"
+   ],
+   [
+    "F",
+    "H"
+   ],
+   [
+    "K",
+    "I"
+   ],
+   [
+    "N",
+    "L"
+   ]
+  ]
+ },
+ "15": {
+  "finals": [
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Fourth Group II",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     9,
+     8
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     10,
+     15,
+     7
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     11,
+     14,
+     6
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     12,
+     13,
+     5
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 15,
+    "ref": "Fourth Group III"
+   }
+  ],
+  "r1Blocks": [
+   7,
+   7,
+   7
+  ],
+  "r1Races": [
+   [
+    1,
+    9
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    15,
+    7
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    9,
+    8
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    5,
+    12
+   ]
+  ],
+  "r2Blocks": [
+   7,
+   7,
+   7
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Second B",
+      "letter": "C",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "D",
+      "positionCode": "D2"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "E",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "F",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Second A",
+      "letter": "G",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "H",
+      "positionCode": "C2"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "I",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "J",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Fourth B",
+      "letter": "K",
+      "positionCode": "B4"
+     },
+     {
+      "label": "Fourth D",
+      "letter": "L",
+      "positionCode": "D4"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "M",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "N",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Fourth C",
+      "letter": "O",
+      "positionCode": "C4"
+     }
+    ],
+    "groupNum": "IV"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "H",
+    "E"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "L",
+    "I"
+   ],
+   [
+    "N",
+    "O"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "E",
+    "G"
+   ],
+   [
+    "H",
+    "F"
+   ],
+   [
+    "I",
+    "K"
+   ],
+   [
+    "L",
+    "J"
+   ],
+   [
+    "O",
+    "M"
+   ]
+  ]
+ },
+ "16": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group IV",
+    "homeRef": "Fourth Group III",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Fourth Group II",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     9,
+     16,
+     8
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     10,
+     15,
+     7
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     11,
+     14,
+     6
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     12,
+     13,
+     5
+    ]
+   }
+  ],
+  "places": [],
+  "r1Blocks": [
+   8,
+   8,
+   8
+  ],
+  "r1Races": [
+   [
+    1,
+    9
+   ],
+   [
+    16,
+    8
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    15,
+    7
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    9,
+    16
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    5,
+    12
+   ]
+  ],
+  "r2Blocks": [
+   8,
+   8,
+   8
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Second B",
+      "letter": "C",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "D",
+      "positionCode": "D2"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "E",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "F",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Second A",
+      "letter": "G",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "H",
+      "positionCode": "C2"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "I",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "J",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Fourth B",
+      "letter": "K",
+      "positionCode": "B4"
+     },
+     {
+      "label": "Fourth D",
+      "letter": "L",
+      "positionCode": "D4"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "M",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "N",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Fourth A",
+      "letter": "O",
+      "positionCode": "A4"
+     },
+     {
+      "label": "Fourth C",
+      "letter": "P",
+      "positionCode": "C4"
+     }
+    ],
+    "groupNum": "IV"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "O",
+    "P"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "H",
+    "E"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "L",
+    "I"
+   ],
+   [
+    "N",
+    "O"
+   ],
+   [
+    "P",
+    "M"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "B",
+    "D"
+   ],
+   [
+    "E",
+    "G"
+   ],
+   [
+    "F",
+    "H"
+   ],
+   [
+    "I",
+    "K"
+   ],
+   [
+    "J",
+    "L"
+   ],
+   [
+    "M",
+    "O"
+   ],
+   [
+    "N",
+    "P"
+   ]
+  ]
+ },
+ "17": {
+  "finals": [
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Fifth Group II",
+    "homeRef": "Fifth Group I",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Fourth Group II",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     11,
+     10
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     12,
+     9
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     13,
+     17,
+     8
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     14,
+     7
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     15,
+     16,
+     6
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 17,
+    "ref": "Fourth Group IV"
+   }
+  ],
+  "r1Blocks": [
+   7,
+   7,
+   7
+  ],
+  "r1Races": [
+   [
+    1,
+    11
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    17,
+    8
+   ],
+   [
+    4,
+    14
+   ],
+   [
+    5,
+    15
+   ],
+   [
+    16,
+    6
+   ],
+   [
+    11,
+    10
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    13,
+    17
+   ],
+   [
+    8,
+    3
+   ],
+   [
+    14,
+    7
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    9,
+    2
+   ],
+   [
+    3,
+    17
+   ],
+   [
+    13,
+    8
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    5,
+    16
+   ],
+   [
+    6,
+    15
+   ]
+  ],
+  "r2Blocks": [
+   11,
+   9,
+   9
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     },
+     {
+      "label": "Second B",
+      "letter": "D",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "E",
+      "positionCode": "D2"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "F",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "G",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Second A",
+      "letter": "H",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "I",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "J",
+      "positionCode": "E2"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "K",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "L",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "M",
+      "positionCode": "E3"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "N",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "O",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Fourth C",
+      "letter": "P",
+      "positionCode": "C4"
+     },
+     {
+      "label": "Fourth E",
+      "letter": "Q",
+      "positionCode": "E4"
+     }
+    ],
+    "groupNum": "IV"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "N",
+    "O"
+   ],
+   [
+    "P",
+    "Q"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "L",
+    "M"
+   ],
+   [
+    "O",
+    "P"
+   ],
+   [
+    "Q",
+    "N"
+   ],
+   [
+    "E",
+    "A"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "J",
+    "F"
+   ],
+   [
+    "I",
+    "G"
+   ],
+   [
+    "M",
+    "K"
+   ],
+   [
+    "N",
+    "P"
+   ],
+   [
+    "Q",
+    "O"
+   ],
+   [
+    "C",
+    "E"
+   ],
+   [
+    "A",
+    "D"
+   ],
+   [
+    "H",
+    "J"
+   ],
+   [
+    "I",
+    "F"
+   ],
+   [
+    "B",
+    "E"
+   ],
+   [
+    "C",
+    "A"
+   ],
+   [
+    "G",
+    "J"
+   ],
+   [
+    "H",
+    "F"
+   ]
+  ]
+ },
+ "18": {
+  "finals": [
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     13,
+     12
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     14,
+     11
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     15,
+     10
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     16,
+     9
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     17,
+     8
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     18,
+     7
+    ]
+   }
+  ],
+  "places": [],
+  "r1Blocks": [
+   6,
+   6,
+   6
+  ],
+  "r1Races": [
+   [
+    1,
+    13
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    3,
+    15
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    5,
+    17
+   ],
+   [
+    6,
+    18
+   ],
+   [
+    13,
+    12
+   ],
+   [
+    14,
+    11
+   ],
+   [
+    15,
+    10
+   ],
+   [
+    16,
+    9
+   ],
+   [
+    17,
+    8
+   ],
+   [
+    18,
+    7
+   ],
+   [
+    12,
+    1
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    7,
+    6
+   ]
+  ],
+  "r2Blocks": [
+   6,
+   6,
+   6
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "D",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "E",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "F",
+      "positionCode": "F1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "G",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "H",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "I",
+      "positionCode": "E2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "J",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "K",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "L",
+      "positionCode": "F2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "M",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "N",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "O",
+      "positionCode": "E3"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "P",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "Q",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "R",
+      "positionCode": "F3"
+     }
+    ],
+    "groupNum": "VI"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "P",
+    "Q"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "N",
+    "O"
+   ],
+   [
+    "Q",
+    "R"
+   ],
+   [
+    "C",
+    "A"
+   ],
+   [
+    "F",
+    "D"
+   ],
+   [
+    "I",
+    "G"
+   ],
+   [
+    "L",
+    "J"
+   ],
+   [
+    "O",
+    "M"
+   ],
+   [
+    "R",
+    "P"
+   ]
+  ]
+ },
+ "19": {
+  "finals": [
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     13,
+     19,
+     12
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     14,
+     11
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     15,
+     10
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     16,
+     9
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     17,
+     8
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     18,
+     7
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 19,
+    "ref": "Fourth Group VI"
+   }
+  ],
+  "r1Blocks": [
+   7,
+   7,
+   7
+  ],
+  "r1Races": [
+   [
+    1,
+    13
+   ],
+   [
+    19,
+    12
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    3,
+    15
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    5,
+    17
+   ],
+   [
+    6,
+    18
+   ],
+   [
+    13,
+    19
+   ],
+   [
+    12,
+    1
+   ],
+   [
+    14,
+    11
+   ],
+   [
+    15,
+    10
+   ],
+   [
+    16,
+    9
+   ],
+   [
+    17,
+    8
+   ],
+   [
+    18,
+    7
+   ],
+   [
+    1,
+    19
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    7,
+    6
+   ]
+  ],
+  "r2Blocks": [
+   7,
+   7,
+   7
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "D",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "E",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "F",
+      "positionCode": "F1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "G",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "H",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "I",
+      "positionCode": "E2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "J",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "K",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "L",
+      "positionCode": "F2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "M",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "N",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "O",
+      "positionCode": "E3"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "P",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "Q",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "R",
+      "positionCode": "F3"
+     },
+     {
+      "label": "Fourth A",
+      "letter": "S",
+      "positionCode": "A4"
+     }
+    ],
+    "groupNum": "VI"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "P",
+    "Q"
+   ],
+   [
+    "R",
+    "S"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "N",
+    "O"
+   ],
+   [
+    "Q",
+    "R"
+   ],
+   [
+    "S",
+    "P"
+   ],
+   [
+    "C",
+    "A"
+   ],
+   [
+    "F",
+    "D"
+   ],
+   [
+    "I",
+    "G"
+   ],
+   [
+    "L",
+    "J"
+   ],
+   [
+    "O",
+    "M"
+   ],
+   [
+    "P",
+    "R"
+   ],
+   [
+    "Q",
+    "S"
+   ]
+  ]
+ },
+ "20": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group VI",
+    "homeRef": "Fourth Group V",
+    "label": "19th/20th"
+   },
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     13,
+     20,
+     12
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     14,
+     19,
+     11
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     15,
+     10
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     16,
+     9
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     17,
+     8
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     18,
+     7
+    ]
+   }
+  ],
+  "places": [],
+  "r1Blocks": [
+   8,
+   8,
+   8
+  ],
+  "r1Races": [
+   [
+    1,
+    13
+   ],
+   [
+    20,
+    12
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    19,
+    11
+   ],
+   [
+    3,
+    15
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    5,
+    17
+   ],
+   [
+    6,
+    18
+   ],
+   [
+    13,
+    20
+   ],
+   [
+    12,
+    1
+   ],
+   [
+    14,
+    19
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    15,
+    10
+   ],
+   [
+    16,
+    9
+   ],
+   [
+    17,
+    8
+   ],
+   [
+    18,
+    7
+   ],
+   [
+    1,
+    20
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    2,
+    19
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    7,
+    6
+   ]
+  ],
+  "r2Blocks": [
+   8,
+   8,
+   8
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "D",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "E",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "F",
+      "positionCode": "F1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "G",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "H",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "I",
+      "positionCode": "E2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "J",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "K",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "L",
+      "positionCode": "F2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "M",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "N",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "O",
+      "positionCode": "E3"
+     },
+     {
+      "label": "Fourth B",
+      "letter": "P",
+      "positionCode": "B4"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "Q",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "R",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "S",
+      "positionCode": "F3"
+     },
+     {
+      "label": "Fourth A",
+      "letter": "T",
+      "positionCode": "A4"
+     }
+    ],
+    "groupNum": "VI"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "O",
+    "P"
+   ],
+   [
+    "Q",
+    "R"
+   ],
+   [
+    "S",
+    "T"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "N",
+    "O"
+   ],
+   [
+    "P",
+    "M"
+   ],
+   [
+    "R",
+    "S"
+   ],
+   [
+    "T",
+    "Q"
+   ],
+   [
+    "C",
+    "A"
+   ],
+   [
+    "F",
+    "D"
+   ],
+   [
+    "I",
+    "G"
+   ],
+   [
+    "L",
+    "J"
+   ],
+   [
+    "M",
+    "O"
+   ],
+   [
+    "P",
+    "N"
+   ],
+   [
+    "Q",
+    "S"
+   ],
+   [
+    "T",
+    "R"
+   ]
+  ]
+ },
+ "21": {
+  "finals": [
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "19th/20th"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Fourth Group IV",
+    "homeRef": "Third Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Second Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Winner Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     15,
+     14
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     16,
+     13
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     17,
+     12
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     18,
+     11
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     19,
+     10
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     20,
+     9
+    ]
+   },
+   {
+    "letter": "G",
+    "seeds": [
+     7,
+     21,
+     8
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 21,
+    "ref": "Fourth Group VI"
+   }
+  ],
+  "r1Blocks": [
+   7,
+   7,
+   7
+  ],
+  "r1Races": [
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    16
+   ],
+   [
+    3,
+    17
+   ],
+   [
+    4,
+    18
+   ],
+   [
+    5,
+    19
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    7,
+    21
+   ],
+   [
+    15,
+    14
+   ],
+   [
+    16,
+    13
+   ],
+   [
+    17,
+    12
+   ],
+   [
+    18,
+    11
+   ],
+   [
+    19,
+    10
+   ],
+   [
+    20,
+    9
+   ],
+   [
+    21,
+    8
+   ],
+   [
+    14,
+    1
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    12,
+    3
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    10,
+    5
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    8,
+    7
+   ]
+  ],
+  "r2Blocks": [
+   9,
+   9,
+   9
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     },
+     {
+      "label": "Winner G",
+      "letter": "D",
+      "positionCode": "G1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "E",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "F",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "G",
+      "positionCode": "F1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "H",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "I",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "J",
+      "positionCode": "E2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "K",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "L",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "M",
+      "positionCode": "F2"
+     },
+     {
+      "label": "Second G",
+      "letter": "N",
+      "positionCode": "G2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "O",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "P",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "Q",
+      "positionCode": "E3"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "R",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "S",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "T",
+      "positionCode": "F3"
+     },
+     {
+      "label": "Third G",
+      "letter": "U",
+      "positionCode": "G3"
+     }
+    ],
+    "groupNum": "VI"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "O",
+    "P"
+   ],
+   [
+    "R",
+    "S"
+   ],
+   [
+    "T",
+    "U"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "L",
+    "M"
+   ],
+   [
+    "N",
+    "K"
+   ],
+   [
+    "P",
+    "Q"
+   ],
+   [
+    "S",
+    "T"
+   ],
+   [
+    "U",
+    "R"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "G",
+    "E"
+   ],
+   [
+    "J",
+    "H"
+   ],
+   [
+    "K",
+    "M"
+   ],
+   [
+    "L",
+    "N"
+   ],
+   [
+    "Q",
+    "O"
+   ],
+   [
+    "R",
+    "T"
+   ],
+   [
+    "U",
+    "S"
+   ]
+  ]
+ },
+ "22": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group VI",
+    "homeRef": "Fourth Group V",
+    "label": "21st/22nd"
+   },
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "19th/20th"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Fourth Group IV",
+    "homeRef": "Third Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Second Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Winner Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     15,
+     14
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     16,
+     13
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     17,
+     12
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     18,
+     11
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     19,
+     10
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     20,
+     9
+    ]
+   },
+   {
+    "letter": "G",
+    "seeds": [
+     7,
+     21,
+     22,
+     8
+    ]
+   }
+  ],
+  "places": [],
+  "r1Blocks": [
+   8,
+   8,
+   8
+  ],
+  "r1Races": [
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    16
+   ],
+   [
+    3,
+    17
+   ],
+   [
+    4,
+    18
+   ],
+   [
+    5,
+    19
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    7,
+    21
+   ],
+   [
+    22,
+    8
+   ],
+   [
+    15,
+    14
+   ],
+   [
+    16,
+    13
+   ],
+   [
+    17,
+    12
+   ],
+   [
+    18,
+    11
+   ],
+   [
+    19,
+    10
+   ],
+   [
+    20,
+    9
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    8,
+    7
+   ],
+   [
+    14,
+    1
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    12,
+    3
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    10,
+    5
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    7,
+    22
+   ],
+   [
+    8,
+    21
+   ]
+  ],
+  "r2Blocks": [
+   10,
+   10,
+   10
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     },
+     {
+      "label": "Winner G",
+      "letter": "D",
+      "positionCode": "G1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "E",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "F",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "G",
+      "positionCode": "F1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "H",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "I",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "J",
+      "positionCode": "E2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "K",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "L",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "M",
+      "positionCode": "F2"
+     },
+     {
+      "label": "Second G",
+      "letter": "N",
+      "positionCode": "G2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "O",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "P",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "Q",
+      "positionCode": "E3"
+     },
+     {
+      "label": "Third G",
+      "letter": "R",
+      "positionCode": "G3"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "S",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "T",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "U",
+      "positionCode": "F3"
+     },
+     {
+      "label": "Fourth G",
+      "letter": "V",
+      "positionCode": "G4"
+     }
+    ],
+    "groupNum": "VI"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "O",
+    "P"
+   ],
+   [
+    "Q",
+    "R"
+   ],
+   [
+    "S",
+    "T"
+   ],
+   [
+    "U",
+    "V"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "L",
+    "M"
+   ],
+   [
+    "N",
+    "K"
+   ],
+   [
+    "P",
+    "Q"
+   ],
+   [
+    "R",
+    "O"
+   ],
+   [
+    "T",
+    "U"
+   ],
+   [
+    "V",
+    "S"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "G",
+    "E"
+   ],
+   [
+    "J",
+    "H"
+   ],
+   [
+    "K",
+    "M"
+   ],
+   [
+    "N",
+    "L"
+   ],
+   [
+    "O",
+    "Q"
+   ],
+   [
+    "R",
+    "P"
+   ],
+   [
+    "S",
+    "U"
+   ],
+   [
+    "V",
+    "T"
+   ]
+  ]
+ },
+ "23": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group VI",
+    "homeRef": "Fourth Group V",
+    "label": "21st/22nd"
+   },
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "19th/20th"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Fourth Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Third Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Second Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Fourth Group II",
+    "homeRef": "Winner Group III",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     15,
+     14
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     16,
+     13
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     17,
+     12
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     18,
+     11
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     19,
+     23,
+     10
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     20,
+     9
+    ]
+   },
+   {
+    "letter": "G",
+    "seeds": [
+     7,
+     21,
+     22,
+     8
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 23,
+    "ref": "Fifth Group VI"
+   }
+  ],
+  "r1Blocks": [
+   9,
+   9,
+   9
+  ],
+  "r1Races": [
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    16
+   ],
+   [
+    3,
+    17
+   ],
+   [
+    4,
+    18
+   ],
+   [
+    5,
+    19
+   ],
+   [
+    23,
+    10
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    7,
+    21
+   ],
+   [
+    22,
+    8
+   ],
+   [
+    15,
+    14
+   ],
+   [
+    16,
+    13
+   ],
+   [
+    17,
+    12
+   ],
+   [
+    18,
+    11
+   ],
+   [
+    19,
+    23
+   ],
+   [
+    10,
+    5
+   ],
+   [
+    20,
+    9
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    8,
+    7
+   ],
+   [
+    14,
+    1
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    12,
+    3
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    5,
+    23
+   ],
+   [
+    10,
+    19
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    7,
+    22
+   ],
+   [
+    8,
+    21
+   ]
+  ],
+  "r2Blocks": [
+   12,
+   11,
+   11
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "D",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "E",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "F",
+      "positionCode": "F1"
+     },
+     {
+      "label": "Winner G",
+      "letter": "G",
+      "positionCode": "G1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "H",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "I",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "J",
+      "positionCode": "E2"
+     },
+     {
+      "label": "Second G",
+      "letter": "K",
+      "positionCode": "G2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "L",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "M",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "N",
+      "positionCode": "F2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "O",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "P",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "Q",
+      "positionCode": "E3"
+     },
+     {
+      "label": "Third G",
+      "letter": "R",
+      "positionCode": "G3"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "S",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "T",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "U",
+      "positionCode": "F3"
+     },
+     {
+      "label": "Fourth E",
+      "letter": "V",
+      "positionCode": "E4"
+     },
+     {
+      "label": "Fourth G",
+      "letter": "W",
+      "positionCode": "G4"
+     }
+    ],
+    "groupNum": "VI"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "L",
+    "M"
+   ],
+   [
+    "O",
+    "P"
+   ],
+   [
+    "Q",
+    "R"
+   ],
+   [
+    "S",
+    "T"
+   ],
+   [
+    "U",
+    "V"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "G",
+    "D"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "K",
+    "H"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "P",
+    "Q"
+   ],
+   [
+    "R",
+    "O"
+   ],
+   [
+    "T",
+    "U"
+   ],
+   [
+    "V",
+    "W"
+   ],
+   [
+    "C",
+    "A"
+   ],
+   [
+    "D",
+    "F"
+   ],
+   [
+    "G",
+    "E"
+   ],
+   [
+    "H",
+    "J"
+   ],
+   [
+    "K",
+    "I"
+   ],
+   [
+    "N",
+    "L"
+   ],
+   [
+    "O",
+    "Q"
+   ],
+   [
+    "R",
+    "P"
+   ],
+   [
+    "W",
+    "S"
+   ],
+   [
+    "V",
+    "T"
+   ],
+   [
+    "U",
+    "W"
+   ],
+   [
+    "S",
+    "V"
+   ],
+   [
+    "T",
+    "W"
+   ],
+   [
+    "U",
+    "S"
+   ]
+  ]
+ },
+ "24": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group VI",
+    "homeRef": "Fourth Group V",
+    "label": "23rd/24th"
+   },
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "21st/22nd"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "19th/20th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Fourth Group IV",
+    "homeRef": "Fourth Group III",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Fourth Group II",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     17,
+     16
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     18,
+     15
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     19,
+     14
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     20,
+     13
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     21,
+     12
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     22,
+     11
+    ]
+   },
+   {
+    "letter": "G",
+    "seeds": [
+     7,
+     23,
+     10
+    ]
+   },
+   {
+    "letter": "H",
+    "seeds": [
+     8,
+     24,
+     9
+    ]
+   }
+  ],
+  "places": [],
+  "r1Blocks": [
+   8,
+   8,
+   8
+  ],
+  "r1Races": [
+   [
+    1,
+    17
+   ],
+   [
+    2,
+    18
+   ],
+   [
+    3,
+    19
+   ],
+   [
+    4,
+    20
+   ],
+   [
+    5,
+    21
+   ],
+   [
+    6,
+    22
+   ],
+   [
+    7,
+    23
+   ],
+   [
+    8,
+    24
+   ],
+   [
+    17,
+    16
+   ],
+   [
+    18,
+    15
+   ],
+   [
+    19,
+    14
+   ],
+   [
+    20,
+    13
+   ],
+   [
+    21,
+    12
+   ],
+   [
+    22,
+    11
+   ],
+   [
+    23,
+    10
+   ],
+   [
+    24,
+    9
+   ],
+   [
+    16,
+    1
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    14,
+    3
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    10,
+    7
+   ],
+   [
+    9,
+    8
+   ]
+  ],
+  "r2Blocks": [
+   12,
+   12,
+   12
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     },
+     {
+      "label": "Winner G",
+      "letter": "D",
+      "positionCode": "G1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "E",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "F",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "G",
+      "positionCode": "F1"
+     },
+     {
+      "label": "Winner H",
+      "letter": "H",
+      "positionCode": "H1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "I",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "J",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "K",
+      "positionCode": "E2"
+     },
+     {
+      "label": "Second G",
+      "letter": "L",
+      "positionCode": "G2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "M",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "N",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "O",
+      "positionCode": "F2"
+     },
+     {
+      "label": "Second H",
+      "letter": "P",
+      "positionCode": "H2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "Q",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "R",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "S",
+      "positionCode": "E3"
+     },
+     {
+      "label": "Third G",
+      "letter": "T",
+      "positionCode": "G3"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "U",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "V",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "W",
+      "positionCode": "F3"
+     },
+     {
+      "label": "Third H",
+      "letter": "X",
+      "positionCode": "H3"
+     }
+    ],
+    "groupNum": "VI"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "O",
+    "P"
+   ],
+   [
+    "Q",
+    "R"
+   ],
+   [
+    "S",
+    "T"
+   ],
+   [
+    "U",
+    "V"
+   ],
+   [
+    "W",
+    "X"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "H",
+    "E"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "L",
+    "I"
+   ],
+   [
+    "N",
+    "O"
+   ],
+   [
+    "P",
+    "M"
+   ],
+   [
+    "R",
+    "S"
+   ],
+   [
+    "T",
+    "Q"
+   ],
+   [
+    "V",
+    "W"
+   ],
+   [
+    "X",
+    "U"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "E",
+    "G"
+   ],
+   [
+    "H",
+    "F"
+   ],
+   [
+    "I",
+    "K"
+   ],
+   [
+    "L",
+    "J"
+   ],
+   [
+    "M",
+    "O"
+   ],
+   [
+    "P",
+    "N"
+   ],
+   [
+    "Q",
+    "S"
+   ],
+   [
+    "T",
+    "R"
+   ],
+   [
+    "U",
+    "W"
+   ],
+   [
+    "X",
+    "V"
+   ]
+  ]
+ },
+ "25": {
+  "finals": [
+   {
+    "awayRef": "Third Group VIII",
+    "homeRef": "Third Group VII",
+    "label": "23rd/24th"
+   },
+   {
+    "awayRef": "Second Group VIII",
+    "homeRef": "Second Group VII",
+    "label": "21st/22nd"
+   },
+   {
+    "awayRef": "Winner Group VIII",
+    "homeRef": "Winner Group VII",
+    "label": "19th/20th"
+   },
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     13,
+     24,
+     12
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     14,
+     23,
+     11
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     15,
+     22,
+     10
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     16,
+     21,
+     9
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     17,
+     20,
+     8
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     18,
+     25,
+     19,
+     7
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 25,
+    "ref": "Fourth Group VII"
+   }
+  ],
+  "r1Blocks": [
+   14,
+   13,
+   13
+  ],
+  "r1Races": [
+   [
+    1,
+    13
+   ],
+   [
+    24,
+    12
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    23,
+    11
+   ],
+   [
+    3,
+    15
+   ],
+   [
+    22,
+    10
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    21,
+    9
+   ],
+   [
+    5,
+    17
+   ],
+   [
+    20,
+    8
+   ],
+   [
+    6,
+    18
+   ],
+   [
+    25,
+    19
+   ],
+   [
+    13,
+    24
+   ],
+   [
+    12,
+    1
+   ],
+   [
+    14,
+    23
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    15,
+    22
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    16,
+    21
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    17,
+    20
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    18,
+    25
+   ],
+   [
+    19,
+    7
+   ],
+   [
+    1,
+    24
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    2,
+    23
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    3,
+    22
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    4,
+    21
+   ],
+   [
+    9,
+    16
+   ],
+   [
+    5,
+    20
+   ],
+   [
+    8,
+    17
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    19,
+    18
+   ],
+   [
+    25,
+    7
+   ],
+   [
+    6,
+    19
+   ],
+   [
+    18,
+    7
+   ],
+   [
+    25,
+    6
+   ]
+  ],
+  "r2Blocks": [
+   9,
+   9,
+   9
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "D",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "E",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "F",
+      "positionCode": "F1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "G",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "H",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "I",
+      "positionCode": "E2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "J",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "K",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "L",
+      "positionCode": "F2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "M",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "N",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "O",
+      "positionCode": "E3"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "P",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "Q",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "R",
+      "positionCode": "F3"
+     }
+    ],
+    "groupNum": "VI"
+   },
+   {
+    "entries": [
+     {
+      "label": "Fourth A",
+      "letter": "S",
+      "positionCode": "A4"
+     },
+     {
+      "label": "Fourth C",
+      "letter": "T",
+      "positionCode": "C4"
+     },
+     {
+      "label": "Fourth E",
+      "letter": "U",
+      "positionCode": "E4"
+     },
+     {
+      "label": "Fifth F",
+      "letter": "V",
+      "positionCode": "F5"
+     }
+    ],
+    "groupNum": "VII"
+   },
+   {
+    "entries": [
+     {
+      "label": "Fourth B",
+      "letter": "W",
+      "positionCode": "B4"
+     },
+     {
+      "label": "Fourth D",
+      "letter": "X",
+      "positionCode": "D4"
+     },
+     {
+      "label": "Fourth F",
+      "letter": "Y",
+      "positionCode": "F4"
+     }
+    ],
+    "groupNum": "VIII"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "P",
+    "Q"
+   ],
+   [
+    "S",
+    "T"
+   ],
+   [
+    "U",
+    "V"
+   ],
+   [
+    "W",
+    "X"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "N",
+    "O"
+   ],
+   [
+    "Q",
+    "R"
+   ],
+   [
+    "T",
+    "U"
+   ],
+   [
+    "V",
+    "S"
+   ],
+   [
+    "X",
+    "Y"
+   ],
+   [
+    "C",
+    "A"
+   ],
+   [
+    "F",
+    "D"
+   ],
+   [
+    "I",
+    "G"
+   ],
+   [
+    "L",
+    "J"
+   ],
+   [
+    "O",
+    "M"
+   ],
+   [
+    "R",
+    "P"
+   ],
+   [
+    "S",
+    "U"
+   ],
+   [
+    "V",
+    "T"
+   ],
+   [
+    "Y",
+    "W"
+   ]
+  ]
+ },
+ "26": {
+  "finals": [
+   {
+    "awayRef": "Fifth Group VI",
+    "homeRef": "Fifth Group V",
+    "label": "25th/26th"
+   },
+   {
+    "awayRef": "Fourth Group VI",
+    "homeRef": "Fourth Group V",
+    "label": "23rd/24th"
+   },
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "21st/22nd"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "19th/20th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Fourth Group IV",
+    "homeRef": "Fourth Group III",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Fourth Group II",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     17,
+     16
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     18,
+     15
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     19,
+     14
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     20,
+     13
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     21,
+     12
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     22,
+     11
+    ]
+   },
+   {
+    "letter": "G",
+    "seeds": [
+     7,
+     23,
+     26,
+     10
+    ]
+   },
+   {
+    "letter": "H",
+    "seeds": [
+     8,
+     24,
+     25,
+     9
+    ]
+   }
+  ],
+  "places": [],
+  "r1Blocks": [
+   10,
+   10,
+   10
+  ],
+  "r1Races": [
+   [
+    1,
+    17
+   ],
+   [
+    2,
+    18
+   ],
+   [
+    3,
+    19
+   ],
+   [
+    4,
+    20
+   ],
+   [
+    5,
+    21
+   ],
+   [
+    6,
+    22
+   ],
+   [
+    7,
+    23
+   ],
+   [
+    26,
+    10
+   ],
+   [
+    8,
+    24
+   ],
+   [
+    25,
+    9
+   ],
+   [
+    17,
+    16
+   ],
+   [
+    18,
+    15
+   ],
+   [
+    19,
+    14
+   ],
+   [
+    20,
+    13
+   ],
+   [
+    21,
+    12
+   ],
+   [
+    22,
+    11
+   ],
+   [
+    23,
+    26
+   ],
+   [
+    10,
+    7
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    9,
+    8
+   ],
+   [
+    16,
+    1
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    14,
+    3
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    7,
+    26
+   ],
+   [
+    10,
+    23
+   ],
+   [
+    8,
+    25
+   ],
+   [
+    9,
+    24
+   ]
+  ],
+  "r2Blocks": [
+   16,
+   14,
+   14
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     },
+     {
+      "label": "Winner G",
+      "letter": "D",
+      "positionCode": "G1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "E",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "F",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "G",
+      "positionCode": "F1"
+     },
+     {
+      "label": "Winner H",
+      "letter": "H",
+      "positionCode": "H1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "I",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "J",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "K",
+      "positionCode": "E2"
+     },
+     {
+      "label": "Second G",
+      "letter": "L",
+      "positionCode": "G2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "M",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "N",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "O",
+      "positionCode": "F2"
+     },
+     {
+      "label": "Second H",
+      "letter": "P",
+      "positionCode": "H2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "Q",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "R",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "S",
+      "positionCode": "E3"
+     },
+     {
+      "label": "Third G",
+      "letter": "T",
+      "positionCode": "G3"
+     },
+     {
+      "label": "Fourth H",
+      "letter": "U",
+      "positionCode": "H4"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "V",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "W",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "X",
+      "positionCode": "F3"
+     },
+     {
+      "label": "Third H",
+      "letter": "Y",
+      "positionCode": "H3"
+     },
+     {
+      "label": "Fourth G",
+      "letter": "Z",
+      "positionCode": "G4"
+     }
+    ],
+    "groupNum": "VI"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "O",
+    "P"
+   ],
+   [
+    "Q",
+    "R"
+   ],
+   [
+    "S",
+    "T"
+   ],
+   [
+    "V",
+    "W"
+   ],
+   [
+    "X",
+    "Y"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "H",
+    "E"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "L",
+    "I"
+   ],
+   [
+    "N",
+    "O"
+   ],
+   [
+    "P",
+    "M"
+   ],
+   [
+    "R",
+    "S"
+   ],
+   [
+    "T",
+    "U"
+   ],
+   [
+    "W",
+    "X"
+   ],
+   [
+    "Y",
+    "Z"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "E",
+    "G"
+   ],
+   [
+    "H",
+    "F"
+   ],
+   [
+    "I",
+    "K"
+   ],
+   [
+    "L",
+    "J"
+   ],
+   [
+    "M",
+    "O"
+   ],
+   [
+    "P",
+    "N"
+   ],
+   [
+    "U",
+    "Q"
+   ],
+   [
+    "T",
+    "R"
+   ],
+   [
+    "Z",
+    "V"
+   ],
+   [
+    "Y",
+    "W"
+   ],
+   [
+    "S",
+    "U"
+   ],
+   [
+    "Q",
+    "T"
+   ],
+   [
+    "X",
+    "Z"
+   ],
+   [
+    "V",
+    "Y"
+   ],
+   [
+    "R",
+    "U"
+   ],
+   [
+    "S",
+    "Q"
+   ],
+   [
+    "W",
+    "Z"
+   ],
+   [
+    "X",
+    "V"
+   ]
+  ]
+ },
+ "27": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group VI",
+    "homeRef": "Fourth Group V",
+    "label": "23rd/24th"
+   },
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "21st/22nd"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "19th/20th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Fourth Group IV",
+    "homeRef": "Fourth Group III",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Fourth Group II",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     17,
+     27,
+     16
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     18,
+     26,
+     15
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     19,
+     25,
+     14
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     20,
+     13
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     21,
+     12
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     22,
+     11
+    ]
+   },
+   {
+    "letter": "G",
+    "seeds": [
+     7,
+     23,
+     10
+    ]
+   },
+   {
+    "letter": "H",
+    "seeds": [
+     8,
+     24,
+     9
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 25,
+    "ref": "Winner Group VII"
+   },
+   {
+    "place": 26,
+    "ref": "Second Group VII"
+   },
+   {
+    "place": 27,
+    "ref": "Third Group VII"
+   }
+  ],
+  "r1Blocks": [
+   11,
+   11,
+   11
+  ],
+  "r1Races": [
+   [
+    1,
+    17
+   ],
+   [
+    27,
+    16
+   ],
+   [
+    2,
+    18
+   ],
+   [
+    26,
+    15
+   ],
+   [
+    3,
+    19
+   ],
+   [
+    25,
+    14
+   ],
+   [
+    4,
+    20
+   ],
+   [
+    5,
+    21
+   ],
+   [
+    6,
+    22
+   ],
+   [
+    7,
+    23
+   ],
+   [
+    8,
+    24
+   ],
+   [
+    17,
+    27
+   ],
+   [
+    16,
+    1
+   ],
+   [
+    18,
+    26
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    19,
+    25
+   ],
+   [
+    14,
+    3
+   ],
+   [
+    20,
+    13
+   ],
+   [
+    21,
+    12
+   ],
+   [
+    22,
+    11
+   ],
+   [
+    23,
+    10
+   ],
+   [
+    24,
+    9
+   ],
+   [
+    1,
+    27
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    2,
+    26
+   ],
+   [
+    15,
+    18
+   ],
+   [
+    3,
+    25
+   ],
+   [
+    14,
+    19
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    10,
+    7
+   ],
+   [
+    9,
+    8
+   ]
+  ],
+  "r2Blocks": [
+   13,
+   13,
+   13
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     },
+     {
+      "label": "Winner G",
+      "letter": "D",
+      "positionCode": "G1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "E",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "F",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "G",
+      "positionCode": "F1"
+     },
+     {
+      "label": "Winner H",
+      "letter": "H",
+      "positionCode": "H1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "I",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "J",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "K",
+      "positionCode": "E2"
+     },
+     {
+      "label": "Second G",
+      "letter": "L",
+      "positionCode": "G2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "M",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "N",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "O",
+      "positionCode": "F2"
+     },
+     {
+      "label": "Second H",
+      "letter": "P",
+      "positionCode": "H2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "Q",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "R",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "S",
+      "positionCode": "E3"
+     },
+     {
+      "label": "Third G",
+      "letter": "T",
+      "positionCode": "G3"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "U",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "V",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "W",
+      "positionCode": "F3"
+     },
+     {
+      "label": "Third H",
+      "letter": "X",
+      "positionCode": "H3"
+     }
+    ],
+    "groupNum": "VI"
+   },
+   {
+    "entries": [
+     {
+      "label": "Fourth A",
+      "letter": "Y",
+      "positionCode": "A4"
+     },
+     {
+      "label": "Fourth B",
+      "letter": "Z",
+      "positionCode": "B4"
+     },
+     {
+      "label": "Fourth C",
+      "letter": "AA",
+      "positionCode": "C4"
+     }
+    ],
+    "groupNum": "VII"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "O",
+    "P"
+   ],
+   [
+    "Q",
+    "R"
+   ],
+   [
+    "S",
+    "T"
+   ],
+   [
+    "U",
+    "V"
+   ],
+   [
+    "W",
+    "X"
+   ],
+   [
+    "Y",
+    "Z"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "H",
+    "E"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "L",
+    "I"
+   ],
+   [
+    "N",
+    "O"
+   ],
+   [
+    "P",
+    "M"
+   ],
+   [
+    "R",
+    "S"
+   ],
+   [
+    "T",
+    "Q"
+   ],
+   [
+    "V",
+    "W"
+   ],
+   [
+    "X",
+    "U"
+   ],
+   [
+    "Z",
+    "AA"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "E",
+    "G"
+   ],
+   [
+    "H",
+    "F"
+   ],
+   [
+    "I",
+    "K"
+   ],
+   [
+    "L",
+    "J"
+   ],
+   [
+    "M",
+    "O"
+   ],
+   [
+    "P",
+    "N"
+   ],
+   [
+    "Q",
+    "S"
+   ],
+   [
+    "T",
+    "R"
+   ],
+   [
+    "U",
+    "W"
+   ],
+   [
+    "X",
+    "V"
+   ],
+   [
+    "AA",
+    "Y"
+   ]
+  ]
+ },
+ "28": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group VIII",
+    "homeRef": "Third Group VII",
+    "label": "27th/28th"
+   },
+   {
+    "awayRef": "Third Group VIII",
+    "homeRef": "Second Group VII",
+    "label": "25th/26th"
+   },
+   {
+    "awayRef": "Second Group VIII",
+    "homeRef": "Winner Group VII",
+    "label": "23rd/24th"
+   },
+   {
+    "awayRef": "Winner Group VIII",
+    "homeRef": "Fourth Group V",
+    "label": "21st/22nd"
+   },
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "19th/20th"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Fourth Group IV",
+    "homeRef": "Third Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Second Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Winner Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     15,
+     28,
+     14
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     16,
+     27,
+     13
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     17,
+     26,
+     12
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     18,
+     25,
+     11
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     19,
+     24,
+     10
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     20,
+     23,
+     9
+    ]
+   },
+   {
+    "letter": "G",
+    "seeds": [
+     7,
+     21,
+     22,
+     8
+    ]
+   }
+  ],
+  "places": [],
+  "r1Blocks": [
+   14,
+   14,
+   14
+  ],
+  "r1Races": [
+   [
+    1,
+    15
+   ],
+   [
+    28,
+    14
+   ],
+   [
+    2,
+    16
+   ],
+   [
+    27,
+    13
+   ],
+   [
+    3,
+    17
+   ],
+   [
+    26,
+    12
+   ],
+   [
+    4,
+    18
+   ],
+   [
+    25,
+    11
+   ],
+   [
+    5,
+    19
+   ],
+   [
+    24,
+    10
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    23,
+    9
+   ],
+   [
+    7,
+    21
+   ],
+   [
+    22,
+    8
+   ],
+   [
+    15,
+    28
+   ],
+   [
+    14,
+    1
+   ],
+   [
+    16,
+    27
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    17,
+    26
+   ],
+   [
+    12,
+    3
+   ],
+   [
+    18,
+    25
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    19,
+    24
+   ],
+   [
+    10,
+    5
+   ],
+   [
+    20,
+    23
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    8,
+    7
+   ],
+   [
+    1,
+    28
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    2,
+    27
+   ],
+   [
+    13,
+    16
+   ],
+   [
+    3,
+    26
+   ],
+   [
+    12,
+    17
+   ],
+   [
+    4,
+    25
+   ],
+   [
+    11,
+    18
+   ],
+   [
+    5,
+    24
+   ],
+   [
+    10,
+    19
+   ],
+   [
+    6,
+    23
+   ],
+   [
+    9,
+    20
+   ],
+   [
+    7,
+    22
+   ],
+   [
+    8,
+    21
+   ]
+  ],
+  "r2Blocks": [
+   12,
+   12,
+   12
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     },
+     {
+      "label": "Winner G",
+      "letter": "D",
+      "positionCode": "G1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "E",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "F",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "G",
+      "positionCode": "F1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "H",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "I",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "J",
+      "positionCode": "E2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "K",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "L",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "M",
+      "positionCode": "F2"
+     },
+     {
+      "label": "Second G",
+      "letter": "N",
+      "positionCode": "G2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "O",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "P",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "Q",
+      "positionCode": "E3"
+     },
+     {
+      "label": "Third G",
+      "letter": "R",
+      "positionCode": "G3"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "S",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "T",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "U",
+      "positionCode": "F3"
+     }
+    ],
+    "groupNum": "VI"
+   },
+   {
+    "entries": [
+     {
+      "label": "Fourth A",
+      "letter": "V",
+      "positionCode": "A4"
+     },
+     {
+      "label": "Fourth C",
+      "letter": "W",
+      "positionCode": "C4"
+     },
+     {
+      "label": "Fourth E",
+      "letter": "X",
+      "positionCode": "E4"
+     }
+    ],
+    "groupNum": "VII"
+   },
+   {
+    "entries": [
+     {
+      "label": "Fourth B",
+      "letter": "Y",
+      "positionCode": "B4"
+     },
+     {
+      "label": "Fourth D",
+      "letter": "Z",
+      "positionCode": "D4"
+     },
+     {
+      "label": "Fourth F",
+      "letter": "AA",
+      "positionCode": "F4"
+     },
+     {
+      "label": "Fourth G",
+      "letter": "BB",
+      "positionCode": "G4"
+     }
+    ],
+    "groupNum": "VIII"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "O",
+    "P"
+   ],
+   [
+    "Q",
+    "R"
+   ],
+   [
+    "S",
+    "T"
+   ],
+   [
+    "V",
+    "W"
+   ],
+   [
+    "Y",
+    "Z"
+   ],
+   [
+    "AA",
+    "BB"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "L",
+    "M"
+   ],
+   [
+    "N",
+    "K"
+   ],
+   [
+    "P",
+    "Q"
+   ],
+   [
+    "R",
+    "O"
+   ],
+   [
+    "T",
+    "U"
+   ],
+   [
+    "W",
+    "X"
+   ],
+   [
+    "Z",
+    "AA"
+   ],
+   [
+    "BB",
+    "Y"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "G",
+    "E"
+   ],
+   [
+    "J",
+    "H"
+   ],
+   [
+    "K",
+    "M"
+   ],
+   [
+    "N",
+    "L"
+   ],
+   [
+    "O",
+    "Q"
+   ],
+   [
+    "R",
+    "P"
+   ],
+   [
+    "U",
+    "S"
+   ],
+   [
+    "X",
+    "V"
+   ],
+   [
+    "Y",
+    "AA"
+   ],
+   [
+    "BB",
+    "Z"
+   ]
+  ]
+ },
+ "29": {
+  "finals": [
+   {
+    "awayRef": "Third Group VIII",
+    "homeRef": "Fourth Group VII",
+    "label": "27th/28th"
+   },
+   {
+    "awayRef": "Second Group VIII",
+    "homeRef": "Third Group VII",
+    "label": "25th/26th"
+   },
+   {
+    "awayRef": "Winner Group VIII",
+    "homeRef": "Second Group VII",
+    "label": "23rd/24th"
+   },
+   {
+    "awayRef": "Fourth Group VI",
+    "homeRef": "Winner Group VII",
+    "label": "21st/22nd"
+   },
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "19th/20th"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Fourth Group IV",
+    "homeRef": "Third Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Second Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Winner Group III",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     15,
+     28,
+     14
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     16,
+     27,
+     13
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     17,
+     26,
+     12
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     18,
+     25,
+     11
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     19,
+     29,
+     24,
+     10
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     20,
+     23,
+     9
+    ]
+   },
+   {
+    "letter": "G",
+    "seeds": [
+     7,
+     21,
+     22,
+     8
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 29,
+    "ref": "Fourth Group VIII"
+   }
+  ],
+  "r1Blocks": [
+   16,
+   15,
+   15
+  ],
+  "r1Races": [
+   [
+    1,
+    15
+   ],
+   [
+    28,
+    14
+   ],
+   [
+    2,
+    16
+   ],
+   [
+    27,
+    13
+   ],
+   [
+    3,
+    17
+   ],
+   [
+    26,
+    12
+   ],
+   [
+    4,
+    18
+   ],
+   [
+    25,
+    11
+   ],
+   [
+    5,
+    19
+   ],
+   [
+    29,
+    24
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    23,
+    9
+   ],
+   [
+    7,
+    21
+   ],
+   [
+    22,
+    8
+   ],
+   [
+    15,
+    28
+   ],
+   [
+    14,
+    1
+   ],
+   [
+    16,
+    27
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    17,
+    26
+   ],
+   [
+    12,
+    3
+   ],
+   [
+    18,
+    25
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    19,
+    29
+   ],
+   [
+    24,
+    10
+   ],
+   [
+    20,
+    23
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    8,
+    7
+   ],
+   [
+    1,
+    28
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    2,
+    27
+   ],
+   [
+    13,
+    16
+   ],
+   [
+    3,
+    26
+   ],
+   [
+    12,
+    17
+   ],
+   [
+    4,
+    25
+   ],
+   [
+    11,
+    18
+   ],
+   [
+    10,
+    5
+   ],
+   [
+    24,
+    19
+   ],
+   [
+    6,
+    23
+   ],
+   [
+    9,
+    20
+   ],
+   [
+    7,
+    22
+   ],
+   [
+    8,
+    21
+   ],
+   [
+    29,
+    10
+   ],
+   [
+    5,
+    24
+   ],
+   [
+    19,
+    10
+   ],
+   [
+    29,
+    5
+   ]
+  ],
+  "r2Blocks": [
+   13,
+   13,
+   13
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     },
+     {
+      "label": "Winner G",
+      "letter": "D",
+      "positionCode": "G1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "E",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "F",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "G",
+      "positionCode": "F1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "H",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "I",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "J",
+      "positionCode": "E2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "K",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "L",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "M",
+      "positionCode": "F2"
+     },
+     {
+      "label": "Second G",
+      "letter": "N",
+      "positionCode": "G2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "O",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "P",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "Q",
+      "positionCode": "E3"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "R",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "S",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "T",
+      "positionCode": "F3"
+     },
+     {
+      "label": "Third G",
+      "letter": "U",
+      "positionCode": "G3"
+     }
+    ],
+    "groupNum": "VI"
+   },
+   {
+    "entries": [
+     {
+      "label": "Fourth A",
+      "letter": "V",
+      "positionCode": "A4"
+     },
+     {
+      "label": "Fourth C",
+      "letter": "W",
+      "positionCode": "C4"
+     },
+     {
+      "label": "Fourth E",
+      "letter": "X",
+      "positionCode": "E4"
+     },
+     {
+      "label": "Fourth G",
+      "letter": "Y",
+      "positionCode": "G4"
+     }
+    ],
+    "groupNum": "VII"
+   },
+   {
+    "entries": [
+     {
+      "label": "Fourth B",
+      "letter": "Z",
+      "positionCode": "B4"
+     },
+     {
+      "label": "Fourth D",
+      "letter": "AA",
+      "positionCode": "D4"
+     },
+     {
+      "label": "Fourth F",
+      "letter": "BB",
+      "positionCode": "F4"
+     },
+     {
+      "label": "Fifth E",
+      "letter": "CC",
+      "positionCode": "E5"
+     }
+    ],
+    "groupNum": "VIII"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "O",
+    "P"
+   ],
+   [
+    "R",
+    "S"
+   ],
+   [
+    "T",
+    "U"
+   ],
+   [
+    "V",
+    "W"
+   ],
+   [
+    "X",
+    "Y"
+   ],
+   [
+    "Z",
+    "AA"
+   ],
+   [
+    "BB",
+    "CC"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "L",
+    "M"
+   ],
+   [
+    "N",
+    "K"
+   ],
+   [
+    "P",
+    "Q"
+   ],
+   [
+    "S",
+    "T"
+   ],
+   [
+    "U",
+    "R"
+   ],
+   [
+    "W",
+    "X"
+   ],
+   [
+    "Y",
+    "V"
+   ],
+   [
+    "AA",
+    "BB"
+   ],
+   [
+    "CC",
+    "Z"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "G",
+    "E"
+   ],
+   [
+    "J",
+    "H"
+   ],
+   [
+    "K",
+    "M"
+   ],
+   [
+    "N",
+    "L"
+   ],
+   [
+    "Q",
+    "O"
+   ],
+   [
+    "R",
+    "T"
+   ],
+   [
+    "U",
+    "S"
+   ],
+   [
+    "V",
+    "X"
+   ],
+   [
+    "Y",
+    "W"
+   ],
+   [
+    "Z",
+    "BB"
+   ],
+   [
+    "CC",
+    "AA"
+   ]
+  ]
+ },
+ "3": {
+  "finals": [
+   {
+    "awayRef": "Second Group A",
+    "homeRef": "Winner Group A",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     3,
+     2
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 3,
+    "ref": "Third Group A"
+   }
+  ],
+  "r1Blocks": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "r1Races": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "r2Blocks": [],
+  "r2Groups": [],
+  "r2Order": []
+ },
+ "30": {
+  "finals": [
+   {
+    "awayRef": "Fifth Group VI",
+    "homeRef": "Fifth Group V",
+    "label": "29th/30th"
+   },
+   {
+    "awayRef": "Fourth Group VI",
+    "homeRef": "Fourth Group V",
+    "label": "27th/28th"
+   },
+   {
+    "awayRef": "Third Group VI",
+    "homeRef": "Third Group V",
+    "label": "25th/26th"
+   },
+   {
+    "awayRef": "Second Group VI",
+    "homeRef": "Second Group V",
+    "label": "23rd/24th"
+   },
+   {
+    "awayRef": "Winner Group VI",
+    "homeRef": "Winner Group V",
+    "label": "21st/22nd"
+   },
+   {
+    "awayRef": "Fifth Group IV",
+    "homeRef": "Fifth Group III",
+    "label": "19th/20th"
+   },
+   {
+    "awayRef": "Fourth Group IV",
+    "homeRef": "Fourth Group III",
+    "label": "17th/18th"
+   },
+   {
+    "awayRef": "Third Group IV",
+    "homeRef": "Third Group III",
+    "label": "15th/16th"
+   },
+   {
+    "awayRef": "Second Group IV",
+    "homeRef": "Second Group III",
+    "label": "13th/14th"
+   },
+   {
+    "awayRef": "Winner Group IV",
+    "homeRef": "Winner Group III",
+    "label": "11th/12th"
+   },
+   {
+    "awayRef": "Fifth Group II",
+    "homeRef": "Fifth Group I",
+    "label": "9th/10th"
+   },
+   {
+    "awayRef": "Fourth Group II",
+    "homeRef": "Fourth Group I",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Third Group II",
+    "homeRef": "Third Group I",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Second Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Winner Group II",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     21,
+     20
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     22,
+     19
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     23,
+     18
+    ]
+   },
+   {
+    "letter": "D",
+    "seeds": [
+     4,
+     24,
+     17
+    ]
+   },
+   {
+    "letter": "E",
+    "seeds": [
+     5,
+     25,
+     16
+    ]
+   },
+   {
+    "letter": "F",
+    "seeds": [
+     6,
+     26,
+     15
+    ]
+   },
+   {
+    "letter": "G",
+    "seeds": [
+     7,
+     27,
+     14
+    ]
+   },
+   {
+    "letter": "H",
+    "seeds": [
+     8,
+     28,
+     13
+    ]
+   },
+   {
+    "letter": "I",
+    "seeds": [
+     9,
+     29,
+     12
+    ]
+   },
+   {
+    "letter": "J",
+    "seeds": [
+     10,
+     30,
+     11
+    ]
+   }
+  ],
+  "places": [],
+  "r1Blocks": [
+   10,
+   10,
+   10
+  ],
+  "r1Races": [
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    22
+   ],
+   [
+    3,
+    23
+   ],
+   [
+    4,
+    24
+   ],
+   [
+    5,
+    25
+   ],
+   [
+    6,
+    26
+   ],
+   [
+    7,
+    27
+   ],
+   [
+    8,
+    28
+   ],
+   [
+    9,
+    29
+   ],
+   [
+    10,
+    30
+   ],
+   [
+    21,
+    20
+   ],
+   [
+    22,
+    19
+   ],
+   [
+    23,
+    18
+   ],
+   [
+    24,
+    17
+   ],
+   [
+    25,
+    16
+   ],
+   [
+    26,
+    15
+   ],
+   [
+    27,
+    14
+   ],
+   [
+    28,
+    13
+   ],
+   [
+    29,
+    12
+   ],
+   [
+    30,
+    11
+   ],
+   [
+    20,
+    1
+   ],
+   [
+    19,
+    2
+   ],
+   [
+    18,
+    3
+   ],
+   [
+    17,
+    4
+   ],
+   [
+    16,
+    5
+   ],
+   [
+    15,
+    6
+   ],
+   [
+    14,
+    7
+   ],
+   [
+    13,
+    8
+   ],
+   [
+    12,
+    9
+   ],
+   [
+    11,
+    10
+   ]
+  ],
+  "r2Blocks": [
+   20,
+   20,
+   20
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "B",
+      "positionCode": "C1"
+     },
+     {
+      "label": "Winner E",
+      "letter": "C",
+      "positionCode": "E1"
+     },
+     {
+      "label": "Winner G",
+      "letter": "D",
+      "positionCode": "G1"
+     },
+     {
+      "label": "Winner I",
+      "letter": "E",
+      "positionCode": "I1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Winner B",
+      "letter": "F",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner D",
+      "letter": "G",
+      "positionCode": "D1"
+     },
+     {
+      "label": "Winner F",
+      "letter": "H",
+      "positionCode": "F1"
+     },
+     {
+      "label": "Winner H",
+      "letter": "I",
+      "positionCode": "H1"
+     },
+     {
+      "label": "Winner J",
+      "letter": "J",
+      "positionCode": "J1"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "K",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second C",
+      "letter": "L",
+      "positionCode": "C2"
+     },
+     {
+      "label": "Second E",
+      "letter": "M",
+      "positionCode": "E2"
+     },
+     {
+      "label": "Second G",
+      "letter": "N",
+      "positionCode": "G2"
+     },
+     {
+      "label": "Second I",
+      "letter": "O",
+      "positionCode": "I2"
+     }
+    ],
+    "groupNum": "III"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second B",
+      "letter": "P",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second D",
+      "letter": "Q",
+      "positionCode": "D2"
+     },
+     {
+      "label": "Second F",
+      "letter": "R",
+      "positionCode": "F2"
+     },
+     {
+      "label": "Second H",
+      "letter": "S",
+      "positionCode": "H2"
+     },
+     {
+      "label": "Second J",
+      "letter": "T",
+      "positionCode": "J2"
+     }
+    ],
+    "groupNum": "IV"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "U",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third C",
+      "letter": "V",
+      "positionCode": "C3"
+     },
+     {
+      "label": "Third E",
+      "letter": "W",
+      "positionCode": "E3"
+     },
+     {
+      "label": "Third G",
+      "letter": "X",
+      "positionCode": "G3"
+     },
+     {
+      "label": "Third I",
+      "letter": "Y",
+      "positionCode": "I3"
+     }
+    ],
+    "groupNum": "V"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third B",
+      "letter": "Z",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third D",
+      "letter": "AA",
+      "positionCode": "D3"
+     },
+     {
+      "label": "Third F",
+      "letter": "BB",
+      "positionCode": "F3"
+     },
+     {
+      "label": "Third H",
+      "letter": "CC",
+      "positionCode": "H3"
+     },
+     {
+      "label": "Third J",
+      "letter": "DD",
+      "positionCode": "J3"
+     }
+    ],
+    "groupNum": "VI"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "P",
+    "Q"
+   ],
+   [
+    "R",
+    "S"
+   ],
+   [
+    "U",
+    "V"
+   ],
+   [
+    "W",
+    "X"
+   ],
+   [
+    "Z",
+    "AA"
+   ],
+   [
+    "BB",
+    "CC"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "L",
+    "M"
+   ],
+   [
+    "N",
+    "O"
+   ],
+   [
+    "Q",
+    "R"
+   ],
+   [
+    "S",
+    "T"
+   ],
+   [
+    "V",
+    "W"
+   ],
+   [
+    "X",
+    "Y"
+   ],
+   [
+    "AA",
+    "BB"
+   ],
+   [
+    "CC",
+    "DD"
+   ],
+   [
+    "E",
+    "A"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "J",
+    "F"
+   ],
+   [
+    "I",
+    "G"
+   ],
+   [
+    "O",
+    "K"
+   ],
+   [
+    "N",
+    "L"
+   ],
+   [
+    "T",
+    "P"
+   ],
+   [
+    "S",
+    "Q"
+   ],
+   [
+    "Y",
+    "U"
+   ],
+   [
+    "X",
+    "V"
+   ],
+   [
+    "DD",
+    "Z"
+   ],
+   [
+    "CC",
+    "AA"
+   ],
+   [
+    "C",
+    "E"
+   ],
+   [
+    "A",
+    "D"
+   ],
+   [
+    "H",
+    "J"
+   ],
+   [
+    "F",
+    "I"
+   ],
+   [
+    "M",
+    "O"
+   ],
+   [
+    "K",
+    "N"
+   ],
+   [
+    "R",
+    "T"
+   ],
+   [
+    "P",
+    "S"
+   ],
+   [
+    "W",
+    "Y"
+   ],
+   [
+    "U",
+    "X"
+   ],
+   [
+    "BB",
+    "DD"
+   ],
+   [
+    "Z",
+    "CC"
+   ],
+   [
+    "B",
+    "E"
+   ],
+   [
+    "C",
+    "A"
+   ],
+   [
+    "G",
+    "J"
+   ],
+   [
+    "H",
+    "F"
+   ],
+   [
+    "L",
+    "O"
+   ],
+   [
+    "M",
+    "K"
+   ],
+   [
+    "Q",
+    "T"
+   ],
+   [
+    "R",
+    "P"
+   ],
+   [
+    "V",
+    "Y"
+   ],
+   [
+    "W",
+    "U"
+   ],
+   [
+    "AA",
+    "DD"
+   ],
+   [
+    "BB",
+    "Z"
+   ]
+  ]
+ },
+ "4": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group A",
+    "homeRef": "Third Group A",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Second Group A",
+    "homeRef": "Winner Group A",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     4,
+     3,
+     2
+    ]
+   }
+  ],
+  "places": [],
+  "r1Blocks": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "r1Races": [
+   [
+    1,
+    4
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  "r2Blocks": [],
+  "r2Groups": [],
+  "r2Order": []
+ },
+ "5": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group A",
+    "homeRef": "Third Group A",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Second Group A",
+    "homeRef": "Winner Group A",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     4,
+     5,
+     3,
+     2
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 5,
+    "ref": "Fifth Group A"
+   }
+  ],
+  "r1Blocks": [
+   2,
+   2,
+   1,
+   2,
+   2,
+   1
+  ],
+  "r1Races": [
+   [
+    1,
+    4
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    1
+   ]
+  ],
+  "r2Blocks": [],
+  "r2Groups": [],
+  "r2Order": []
+ },
+ "6": {
+  "finals": [
+   {
+    "awayRef": "Sixth Group A",
+    "homeRef": "Fifth Group A",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Fourth Group A",
+    "homeRef": "Third Group A",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Second Group A",
+    "homeRef": "Winner Group A",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "places": [],
+  "r1Blocks": [
+   3,
+   3,
+   2,
+   3,
+   3,
+   1
+  ],
+  "r1Races": [
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    5,
+    4
+   ]
+  ],
+  "r2Blocks": [],
+  "r2Groups": [],
+  "r2Order": []
+ },
+ "7": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group I",
+    "homeRef": "Third Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Second Group I",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     5,
+     7,
+     4
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     6,
+     3
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 5,
+    "ref": "Winner Group II"
+   },
+   {
+    "place": 6,
+    "ref": "Second Group II"
+   },
+   {
+    "place": 7,
+    "ref": "Third Group II"
+   }
+  ],
+  "r1Blocks": [
+   3,
+   3,
+   3
+  ],
+  "r1Races": [
+   [
+    1,
+    5
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "r2Blocks": [
+   3,
+   3,
+   3
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Second A",
+      "letter": "B",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second B",
+      "letter": "C",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Winner B",
+      "letter": "D",
+      "positionCode": "B1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "E",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third B",
+      "letter": "F",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Fourth A",
+      "letter": "G",
+      "positionCode": "A4"
+     }
+    ],
+    "groupNum": "II"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "A"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "G",
+    "E"
+   ]
+  ]
+ },
+ "8": {
+  "finals": [
+   {
+    "awayRef": "Fourth Group II",
+    "homeRef": "Third Group II",
+    "label": "7th/8th"
+   },
+   {
+    "awayRef": "Second Group II",
+    "homeRef": "Winner Group II",
+    "label": "5th/6th"
+   },
+   {
+    "awayRef": "Fourth Group I",
+    "homeRef": "Third Group I",
+    "label": "3rd/4th"
+   },
+   {
+    "awayRef": "Second Group I",
+    "homeRef": "Winner Group I",
+    "label": "1st/2nd"
+   }
+  ],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     5,
+     8,
+     4
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     6,
+     7,
+     3
+    ]
+   }
+  ],
+  "places": [],
+  "r1Blocks": [
+   4,
+   4,
+   4
+  ],
+  "r1Races": [
+   [
+    1,
+    5
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    1,
+    8
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  "r2Blocks": [
+   4,
+   4,
+   4
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Second A",
+      "letter": "B",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second B",
+      "letter": "C",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Winner B",
+      "letter": "D",
+      "positionCode": "B1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "E",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Fourth A",
+      "letter": "F",
+      "positionCode": "A4"
+     },
+     {
+      "label": "Fourth B",
+      "letter": "G",
+      "positionCode": "B4"
+     },
+     {
+      "label": "Third B",
+      "letter": "H",
+      "positionCode": "B3"
+     }
+    ],
+    "groupNum": "II"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "A",
+    "D"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "H",
+    "E"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "E",
+    "G"
+   ],
+   [
+    "H",
+    "F"
+   ]
+  ]
+ },
+ "9": {
+  "finals": [],
+  "groups": [
+   {
+    "letter": "A",
+    "seeds": [
+     1,
+     7,
+     6
+    ]
+   },
+   {
+    "letter": "B",
+    "seeds": [
+     2,
+     8,
+     5
+    ]
+   },
+   {
+    "letter": "C",
+    "seeds": [
+     3,
+     9,
+     4
+    ]
+   }
+  ],
+  "places": [
+   {
+    "place": 1,
+    "ref": "Winner Group I"
+   },
+   {
+    "place": 2,
+    "ref": "Second Group I"
+   },
+   {
+    "place": 3,
+    "ref": "Third Group I"
+   },
+   {
+    "place": 4,
+    "ref": "Winner Group II"
+   },
+   {
+    "place": 5,
+    "ref": "Second Group II"
+   },
+   {
+    "place": 6,
+    "ref": "Third Group II"
+   },
+   {
+    "place": 7,
+    "ref": "Winner Group III"
+   },
+   {
+    "place": 8,
+    "ref": "Second Group III"
+   },
+   {
+    "place": 9,
+    "ref": "Third Group III"
+   }
+  ],
+  "r1Blocks": [
+   3,
+   3,
+   3
+  ],
+  "r1Races": [
+   [
+    1,
+    7
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    4,
+    3
+   ]
+  ],
+  "r2Blocks": [
+   3,
+   3,
+   3
+  ],
+  "r2Groups": [
+   {
+    "entries": [
+     {
+      "label": "Winner A",
+      "letter": "A",
+      "positionCode": "A1"
+     },
+     {
+      "label": "Winner B",
+      "letter": "B",
+      "positionCode": "B1"
+     },
+     {
+      "label": "Winner C",
+      "letter": "C",
+      "positionCode": "C1"
+     }
+    ],
+    "groupNum": "I"
+   },
+   {
+    "entries": [
+     {
+      "label": "Second A",
+      "letter": "D",
+      "positionCode": "A2"
+     },
+     {
+      "label": "Second B",
+      "letter": "E",
+      "positionCode": "B2"
+     },
+     {
+      "label": "Second C",
+      "letter": "F",
+      "positionCode": "C2"
+     }
+    ],
+    "groupNum": "II"
+   },
+   {
+    "entries": [
+     {
+      "label": "Third A",
+      "letter": "G",
+      "positionCode": "A3"
+     },
+     {
+      "label": "Third B",
+      "letter": "H",
+      "positionCode": "B3"
+     },
+     {
+      "label": "Third C",
+      "letter": "I",
+      "positionCode": "C3"
+     }
+    ],
+    "groupNum": "III"
+   }
+  ],
+  "r2Order": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "C",
+    "A"
+   ],
+   [
+    "F",
+    "D"
+   ],
+   [
+    "I",
+    "G"
+   ]
+  ]
+ }
+}

@@ -1,3 +1,5 @@
+import type { FormatVersion } from './formatVersion';
+
 export type DisciplineKey = 'mixed' | 'board' | 'ladies';
 // 'not-run' is offered for Round 2 races and finals; both teams get it. In
 // Round 2 neither team scores; in a final both share the higher placing.
@@ -53,6 +55,8 @@ export interface TournamentStructure {
   finals: FinalsMatchup[];
   roundOneRaceCount: number;     // Expected count from spreadsheet for verification
   roundTwoRaceCount?: number;    // Expected count from spreadsheet for verification
+  /** Race sheet version; undefined means v1.4. */
+  formatVersion?: FormatVersion;
 }
 
 export interface Score {
@@ -84,6 +88,11 @@ export interface DisciplineState {
   notes: Record<string, string>;
   /** Tie-break races switched on by an official, keyed by tiebreak group key; the value is the tied slots when switched on, so a changed tie is detected. */
   tiebreakRaces: Record<string, number[]>;
+  /**
+   * Race sheet version of the round; undefined means v1.4. Derived from the
+   * event doc like teamCount, never written into a discipline.
+   */
+  formatVersion?: FormatVersion;
 }
 
 export interface EventState {

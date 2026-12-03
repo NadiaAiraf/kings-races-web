@@ -7,6 +7,7 @@ import { calculateGroupStandings } from './scoring';
 import { headToHeadDefault } from './headToHead';
 import { isValidManualOrder } from '../hooks/groupOrder';
 import type { RaceOutcome, Score, TeamStanding, TournamentStructure } from './types';
+import type { FormatVersion } from './formatVersion';
 
 /** Small deterministic PRNG (mulberry32) so failures reproduce. */
 function rng(seed: number) {
@@ -76,10 +77,15 @@ function levels(standings: TeamStanding[]): TeamStanding[][] {
 
 const RUNS_PER_FORMAT = 60;
 
+const FORMATS: [FormatVersion, number][] = [
+  ...Array.from({ length: 28 }, (_, i): [FormatVersion, number] => ['v1.4', i + 4]),
+  ...Array.from({ length: 28 }, (_, i): [FormatVersion, number] => ['v2', i + 3]),
+];
+
 describe('headToHeadDefault across every format', () => {
-  for (let teamCount = 4; teamCount <= 31; teamCount++) {
-    it(`holds its rules for ${teamCount} teams over ${RUNS_PER_FORMAT} random result sets`, () => {
-      const structure = getCheatSheet(teamCount);
+  for (const [version, teamCount] of FORMATS) {
+    it(`holds its rules for ${version} ${teamCount} teams over ${RUNS_PER_FORMAT} random result sets`, () => {
+      const structure = getCheatSheet(teamCount, version);
       const next = rng(teamCount * 7919);
       let twoTeamLevels = 0;
 
@@ -88,7 +94,7 @@ describe('headToHeadDefault across every format', () => {
         for (const group of structure.groups) {
           const standings = calculateGroupStandings(scores, group.teamSlots);
           const { order, notes } = headToHeadDefault(standings, scores);
-          const ctx = `teams=${teamCount} run=${run} group=${group.letter}`;
+          const ctx = `${version} teams=${teamCount} run=${run} group=${group.letter}`;
 
           // Same teams, still in points order, so it is a legal saved order.
           expect([...order].map((s) => s.slot).sort(), ctx).toEqual(

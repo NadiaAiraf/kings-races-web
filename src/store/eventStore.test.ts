@@ -234,6 +234,25 @@ describe('eventStore', () => {
   });
 
   describe('resetDiscipline', () => {
+    it('keeps the round race sheet version', () => {
+      useEventStore.setState({
+        disciplines: {
+          ...store().disciplines,
+          mixed: { ...store().disciplines.mixed, formatVersion: 'v2' },
+        },
+      });
+      store().setTeams('mixed', [{ slot: 1, name: 'A' }]);
+      expect(store().disciplines.mixed.formatVersion).toBe('v2');
+      store().resetDiscipline('mixed');
+      expect(store().disciplines.mixed.formatVersion).toBe('v2');
+      expect(store().disciplines.mixed.teams).toEqual([]);
+    });
+
+    it('adds no version to a v1.4 discipline', () => {
+      store().resetDiscipline('mixed');
+      expect(store().disciplines.mixed).not.toHaveProperty('formatVersion');
+    });
+
     it('clears race notes', () => {
       store().setNote('mixed', 'r1-1', 'late start');
       store().resetDiscipline('mixed');

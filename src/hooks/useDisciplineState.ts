@@ -1,19 +1,18 @@
 import { useMemo } from 'react';
 import { useEventStore } from '../store/eventStore';
-import { getCheatSheet } from '../domain/cheatSheets';
+import { cheatSheetFor } from '../domain/cheatSheets';
 import type { DisciplineKey, TournamentStructure } from '../domain/types';
 
 export function useDisciplineState(discipline: DisciplineKey) {
-  const { teams, teamCount, scores, phase, manualTiebreaks } = useEventStore(
+  const { teams, teamCount, scores, phase, manualTiebreaks, formatVersion } = useEventStore(
     (s) => s.disciplines[discipline]
   );
 
-  const structure: TournamentStructure | null = useMemo(() => {
-    if (teamCount >= 4) {
-      return getCheatSheet(teamCount);
-    }
-    return null;
-  }, [teamCount]);
+  // Null until the discipline has enough teams for its version's race sheet.
+  const structure: TournamentStructure | null = useMemo(
+    () => cheatSheetFor({ teamCount, formatVersion }),
+    [teamCount, formatVersion]
+  );
 
-  return { teams, teamCount, scores, phase, structure, manualTiebreaks };
+  return { teams, teamCount, scores, phase, structure, manualTiebreaks, formatVersion };
 }
