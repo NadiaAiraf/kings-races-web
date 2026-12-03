@@ -194,7 +194,64 @@ describe('parseEventDetail', () => {
   });
 });
 
+describe('parseEventDetail race sheet version', () => {
+  const thirtyOne = Array.from({ length: 31 }, (_, i) => ({ slot: i + 1, name: `T${i + 1}` }));
+  const raw = {
+    name: 'R',
+    disciplines: {
+      mixed: { teams: thirtyOne, phase: 'group-stage', scores: {}, manualTiebreaks: {}, placings: {} },
+      board: { teams: thirtyOne.slice(0, 5), phase: 'group-stage', scores: {}, manualTiebreaks: {}, placings: {} },
+    },
+  };
+
+  it('reads a round without formatVersion as v1.4, disciplines exactly as before', () => {
+    const detail = parseEventDetail('e1', raw);
+    expect(detail.formatVersion).toBe('v1.4');
+    expect(detail.disciplines).toEqual(parseDisciplines(raw.disciplines));
+    expect(detail.disciplines.mixed).not.toHaveProperty('formatVersion');
+    expect(detail.disciplines.mixed.teamCount).toBe(31);
+  });
+
+  it('marks every discipline of a v2 round and resets one with more than 30 teams', () => {
+    const detail = parseEventDetail('e1', { ...raw, formatVersion: 'v2' });
+    expect(detail.formatVersion).toBe('v2');
+    for (const d of Object.values(detail.disciplines)) expect(d.formatVersion).toBe('v2');
+    expect(detail.disciplines.mixed.teamCount).toBe(0);
+    expect(detail.disciplines.board.teamCount).toBe(5);
+  });
+
+  it.each(['v3', 42, null, 'v1.4'])('reads formatVersion %s as v1.4', (formatVersion) => {
+    const detail = parseEventDetail('e1', { ...raw, formatVersion });
+    expect(detail.formatVersion).toBe('v1.4');
+    expect(detail.disciplines.board).not.toHaveProperty('formatVersion');
+  });
+
+  it('parseDisciplines with v2 caps at 30 teams', () => {
+    expect(parseDisciplines(raw.disciplines, 'v2').mixed.teamCount).toBe(0);
+    expect(parseDisciplines(raw.disciplines, 'v1.4').mixed.teamCount).toBe(31);
+  });
+});
+
 describe('buildNewEventDoc', () => {
+  it('writes new rounds on the v2 race sheets', () => {
+    const doc = buildNewEventDoc({ name: 'R', date: '2026-11-14' }, 'uid-1', () => 'TS');
+    expect(doc.formatVersion).toBe('v2');
+  });
+
+  it('never writes formatVersion into a discipline', () => {
+    const state = discipline({ formatVersion: 'v2' });
+    expect(toFirestoreDiscipline(state)).not.toHaveProperty('formatVersion');
+  });
+
+  it('a reset of a v2 discipline still rewrites the whole discipline', () => {
+    const prev = discipline({ formatVersion: 'v2' });
+    const next = { ...createInitialDisciplines().mixed, formatVersion: 'v2' as const };
+    const changes = diffDiscipline(prev, next);
+    expect(changes).toHaveLength(1);
+    expect(changes[0].path).toEqual([]);
+    expect(changes[0].value).not.toHaveProperty('formatVersion');
+  });
+
   it('trims the name and attributes the event to the creator', () => {
     const doc = buildNewEventDoc({ name: '  Round 1  ', date: '2026-11-14' }, 'uid-1', () => 'TS');
     expect(doc).toMatchObject({

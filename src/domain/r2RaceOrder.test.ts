@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { getCheatSheet } from './cheatSheets';
 import { R2_RACE_ORDER, r2RunningOrder } from './r2RaceOrder';
+import { R2_RACE_ORDER_V2 } from './cheatSheets/v2';
 
 const R2_TEAM_COUNTS = Array.from({ length: 28 }, (_, i) => i + 4).filter(
   (n) => (getCheatSheet(n).roundTwoGroups ?? []).length > 0
@@ -57,4 +58,29 @@ describe('R2_RACE_ORDER group integrity', () => {
       }
     });
   }
+});
+
+describe('r2RunningOrder for v2 race sheets', () => {
+  const V2_R2_COUNTS = Array.from({ length: 28 }, (_, i) => i + 3).filter(
+    (n) => (getCheatSheet(n, 'v2').roundTwoGroups ?? []).length > 0
+  );
+
+  it.each(V2_R2_COUNTS)('follows the v2 sheet race for race, lanes included, for %i teams', (count) => {
+    const structure = getCheatSheet(count, 'v2');
+    const order = r2RunningOrder(structure).map(({ groupNum, raceNum }) => {
+      const race = structure.roundTwoGroups!.find((g) => g.groupNum === groupNum)!.races.find(
+        (r) => r.raceNum === raceNum
+      )!;
+      return [race.homeLetter, race.awayLetter];
+    });
+    expect(order).toEqual(R2_RACE_ORDER_V2[count].map(([h, a]) => [h, a]));
+    const all = structure.roundTwoGroups!.flatMap((g) => g.races.map((r) => `${g.groupNum}-${r.raceNum}`));
+    const ids = r2RunningOrder(structure).map((r) => `${r.groupNum}-${r.raceNum}`);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect([...ids].sort()).toEqual([...all].sort());
+  });
+
+  it('keeps v1.4 structures on the v1.4 order', () => {
+    expect(r2RunningOrder(getCheatSheet(25)).slice(0, 1)).toEqual([{ groupNum: 'VI', raceNum: 1 }]);
+  });
 });

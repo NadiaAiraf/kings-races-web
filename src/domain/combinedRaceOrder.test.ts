@@ -436,3 +436,26 @@ describe('raceOrderBlocksFor', () => {
     expect(raceOrderBlocksFor(disciplines)).toEqual({});
   });
 });
+
+describe('v2 race sheets in the combined order', () => {
+  it('schedules a 3-team v2 discipline with v2 races and blocks', () => {
+    const disciplines = { ...createInitialDisciplines(), board: playedDiscipline(3, {}, 'v2') };
+    expect(r1RacesByDiscipline(disciplines).board).toBe(getCheatSheet(3, 'v2').roundOneRaces);
+    expect(raceOrderBlocksFor(disciplines).board).toEqual({ r1: [1, 1, 1, 1, 1, 1], r2: [] });
+    expect(scheduledRaceIds(disciplines).board!.r1).toHaveLength(6);
+  });
+
+  it('uses v2 Round 2 races for a v2 discipline', () => {
+    const disciplines = { ...createInitialDisciplines(), mixed: playedDiscipline(17, {}, 'v2') };
+    const v2 = getCheatSheet(17, 'v2');
+    expect(scheduledRaceIds(disciplines).mixed!.r2).toEqual(
+      v2.roundTwoGroups!.flatMap((g) => g.races.map((r) => `r2-${g.groupNum}-${r.raceNum}`))
+    );
+    expect(raceOrderBlocksFor(disciplines).mixed!.r2).toEqual([11, 9, 9]);
+  });
+
+  it('leaves a 3-team v1.4 discipline unscheduled', () => {
+    const three = { ...playedDiscipline(4), teams: playedDiscipline(4).teams.slice(0, 3), teamCount: 3 };
+    expect(scheduledRaceIds({ ...createInitialDisciplines(), board: three }).board).toBeUndefined();
+  });
+});

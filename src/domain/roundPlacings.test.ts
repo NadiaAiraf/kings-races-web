@@ -225,3 +225,33 @@ describe('isRoundComplete', () => {
     expect(isRoundComplete(disciplines)).toBe(false);
   });
 });
+
+describe('v2 race sheets', () => {
+  const V2_COUNTS = Array.from({ length: 28 }, (_, i) => i + 3);
+
+  it.each(V2_COUNTS)('places every team of a played v2 %i-team round exactly once', (n) => {
+    const state = playedDiscipline(n, {}, 'v2');
+    expect(state.formatVersion).toBe('v2');
+    const placings = computeRoundPlacings(state)!;
+    expect(placings.map((p) => p.place).sort((a, b) => a! - b!)).toEqual(
+      Array.from({ length: n }, (_, i) => i + 1)
+    );
+  });
+
+  it('completes a 3-team v2 round: a final for 1st/2nd, 3rd straight from the group', () => {
+    const placings = computeRoundPlacings(playedDiscipline(3, {}, 'v2'))!;
+    expect(placings.map((p) => [p.place, p.source])).toEqual([
+      [1, 'final'],
+      [2, 'final'],
+      [3, 'group'],
+    ]);
+  });
+
+  it('places a 9-team v2 round straight from Round 2 with no finals', () => {
+    const state = playedDiscipline(9, {}, 'v2');
+    expect(state.scores.some((s) => s.raceId.startsWith('fin-'))).toBe(false);
+    const placings = computeRoundPlacings(state)!;
+    expect(placings.every((p) => p.source === 'group')).toBe(true);
+    expect(placings.map((p) => p.place)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  });
+});

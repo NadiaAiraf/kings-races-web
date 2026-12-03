@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { assignSlots } from './assignSlots';
+import { CHEAT_SHEETS_V2 } from './cheatSheets/v2';
 import goldenData from './cheatSheets/__fixtures__/goldenData.json';
 
 describe('assignSlots', () => {
@@ -40,5 +41,25 @@ describe('assignSlots', () => {
       expect(team.name).toBe(names[i]);
       expect(team.slot).toBe(expectedSeedMap[i]);
     });
+  });
+});
+
+describe('assignSlots by race sheet version', () => {
+  it('uses the v2 3-team seedMap for 3 v2 teams', () => {
+    const result = assignSlots(['A', 'B', 'C'], 'v2');
+    expect(result.map((t) => t.slot)).toEqual(CHEAT_SHEETS_V2[3].seedMap);
+  });
+
+  it('keeps sequential slots for 3 teams without a version (v1.4)', () => {
+    expect(assignSlots(['A', 'B', 'C']).map((t) => t.slot)).toEqual([1, 2, 3]);
+  });
+
+  it('uses the v2 seedMap for 30 v2 teams', () => {
+    const names = Array.from({ length: 30 }, (_, i) => `T${i}`);
+    expect(assignSlots(names, 'v2').map((t) => t.slot)).toEqual(CHEAT_SHEETS_V2[30].seedMap);
+  });
+
+  it('falls back to sequential slots for 2 v2 teams', () => {
+    expect(assignSlots(['A', 'B'], 'v2').map((t) => t.slot)).toEqual([1, 2]);
   });
 });

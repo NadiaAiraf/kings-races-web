@@ -58,3 +58,25 @@ describe('getValidTeamCountRange', () => {
     expect(getValidTeamCountRange('ladies')).toEqual({ min: 4, max: 17 });
   });
 });
+
+describe('team count range by race sheet version', () => {
+  it('v2 mixed takes 3-30 teams; board and ladies 3-17', () => {
+    expect(getValidTeamCountRange('mixed', 'v2')).toEqual({ min: 3, max: 30 });
+    expect(getValidTeamCountRange('board', 'v2')).toEqual({ min: 3, max: 17 });
+    expect(getValidTeamCountRange('ladies', 'v2')).toEqual({ min: 3, max: 17 });
+  });
+
+  it('v1.4 is unchanged', () => {
+    expect(getValidTeamCountRange('mixed')).toEqual({ min: 4, max: 31 });
+    expect(getValidTeamCountRange('mixed', 'v1.4')).toEqual({ min: 4, max: 31 });
+    expect(getValidTeamCountRange('board', 'v1.4')).toEqual({ min: 4, max: 17 });
+  });
+
+  it('validates against the version range', () => {
+    expect(validateTeamCount('mixed', 3, 'v2').valid).toBe(true);
+    expect(validateTeamCount('mixed', 31, 'v2').valid).toBe(false);
+    expect(validateTeamCount('mixed', 31, 'v2').reason).toContain('3-30');
+    expect(validateTeamCount('board', 3, 'v2').valid).toBe(true);
+    expect(validateTeamCount('mixed', 3).valid).toBe(false);
+  });
+});

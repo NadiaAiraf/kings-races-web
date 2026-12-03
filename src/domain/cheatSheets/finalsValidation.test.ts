@@ -42,3 +42,15 @@ describe('finals match the spreadsheet', () => {
     expect(new Set(places).size).toBe(places.length);
   });
 });
+
+describe('v2 finals labels', () => {
+  const V2_COUNTS = Array.from({ length: 28 }, (_, i) => i + 3);
+
+  it.each(V2_COUNTS)('every v2 final label parses to two adjacent places for %i teams', (count) => {
+    for (const f of getCheatSheet(count, 'v2').finals) {
+      const [win, lose] = parsePlacementLabel(f.label);
+      expect(win, f.label).toBeGreaterThan(0);
+      expect(lose, f.label).toBe(win + 1);
+    }
+  });
+});
