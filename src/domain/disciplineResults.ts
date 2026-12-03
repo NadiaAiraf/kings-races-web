@@ -4,7 +4,7 @@ import { calculateAllGroupStandings } from './groupCalculations';
 import { calculateGroupStandings } from './scoring';
 import { cheatSheetFor } from './cheatSheets';
 import { resolveAllFinalsMatchups, areAllFinalsScored } from './finalsSeeding';
-import { resolveR2GroupTeams } from './r2Seeding';
+import { areAllR1RacesScored, areAllR2RacesScored, resolveR2GroupTeams } from './r2Seeding';
 import { NO_TIEBREAKS, orderStandings, r2TiebreakKey } from '../hooks/groupOrder';
 
 export interface CompletedDiscipline {
@@ -61,6 +61,18 @@ export function resolveCompletedDiscipline(
 
   // Check if all finals are scored
   if (!areAllFinalsScored(structure.finals, disciplineState.scores)) return null;
+  // A format without finals (v2 9 teams) finishes with Round 2, so every
+  // group race must be scored too; otherwise it was stopped early. Every
+  // v1.4 format has finals, so this never applies to them.
+  if (
+    structure.finals.length === 0 &&
+    !(
+      areAllR1RacesScored(disciplineState.scores, structure) &&
+      areAllR2RacesScored(disciplineState.scores, structure)
+    )
+  ) {
+    return null;
+  }
 
   // Resolve finals matchups
   const resolvedMatchups = resolveAllFinalsMatchups(
