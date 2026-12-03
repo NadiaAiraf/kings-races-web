@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   assertFails,
   assertSucceeds,
@@ -28,6 +28,19 @@ const emptyDiscipline = () => ({ teams: [], phase: 'setup', scores: {}, manualTi
 // The exact payload the app sends when creating an event.
 const newEvent = (createdBy: string) =>
   buildNewEventDoc({ name: 'Round 1', date: '2026-11-14' }, createdBy, serverTimestamp);
+
+// A round created before race sheet versions: no formatVersion field (v1.4).
+async function seedLegacyEvent(id = EVENT_ID) {
+  await testEnv.withSecurityRulesDisabled(async (ctx) => {
+    const { formatVersion: _omit, ...legacy } = newEvent(APPROVED_UID);
+    void _omit;
+    await ctx.firestore().doc(`events/${id}`).set({
+      ...legacy,
+      createdAt: new Date('2026-11-01'),
+      updatedAt: new Date('2026-11-01'),
+    });
+  });
+}
 
 const anonDb = () => testEnv.unauthenticatedContext().firestore();
 const approvedDb = () => testEnv.authenticatedContext(APPROVED_UID).firestore();
@@ -405,7 +418,8 @@ describe('events: field-level write shapes the app sends', () => {
     );
   });
 
-  it('can store exactly 31 teams', async () => {
+  it('can store exactly 31 teams in a round without formatVersion (v1.4)', async () => {
+    await seedLegacyEvent();
     const many = Array.from({ length: 31 }, (_, i) => ({ slot: i + 1, name: `Team ${i + 1}` }));
     await assertSucceeds(
       eventDoc().update({ 'disciplines.mixed.teams': many, updatedAt: serverTimestamp() })
@@ -560,6 +574,86 @@ describe('events: race order', () => {
     await assertFails(
       approvedDb().collection('events').add({ ...newEvent(APPROVED_UID), raceOrder: 'northern' })
     );
+  });
+});
+
+describe('events: race sheet format version', () => {
+  const eventDoc = () => approvedDb().doc(`events/${EVENT_ID}`);
+  const teamsOf = (n: number) => Array.from({ length: n }, (_, i) => ({ slot: i + 1, name: `Team ${i + 1}` }));
+  const withoutVersion = () => {
+    const { formatVersion: _omit, ...legacy } = newEvent(APPROVED_UID);
+    void _omit;
+    return legacy;
+  };
+
+  it('accepts the create payload the app sends, with formatVersion v2', async () => {
+    const event = newEvent(APPROVED_UID);
+    expect(event.formatVersion).toBe('v2');
+    await assertSucceeds(approvedDb().collection('events').add(event));
+  });
+
+  it('accepts a create without formatVersion (an older cached app, v1.4)', async () => {
+    await assertSucceeds(approvedDb().collection('events').add(withoutVersion()));
+  });
+
+  it('accepts a create with formatVersion v1.4', async () => {
+    await assertSucceeds(approvedDb().collection('events').add({ ...withoutVersion(), formatVersion: 'v1.4' }));
+  });
+
+  it.each(['v3', 2, null, ['v2']])('rejects a create with formatVersion %j', async (formatVersion) => {
+    await assertFails(approvedDb().collection('events').add({ ...withoutVersion(), formatVersion }));
+  });
+
+  it('rejects adding formatVersion to a round without one', async () => {
+    await seedLegacyEvent();
+    await assertFails(eventDoc().update({ formatVersion: 'v2', updatedAt: serverTimestamp() }));
+  });
+
+  it('rejects changing formatVersion from v2 to v1.4', async () => {
+    await assertFails(eventDoc().update({ formatVersion: 'v1.4', updatedAt: serverTimestamp() }));
+  });
+
+  it('rejects deleting formatVersion', async () => {
+    await assertFails(
+      eventDoc().update({
+        formatVersion: firebase.firestore.FieldValue.delete(),
+        updatedAt: serverTimestamp(),
+      })
+    );
+  });
+
+  it('still lets a v2 round be scored, moved on and given a race order', async () => {
+    await assertSucceeds(eventDoc().update({ 'disciplines.mixed.teams': teamsOf(8), updatedAt: serverTimestamp() }));
+    await assertSucceeds(
+      eventDoc().update(
+        new firebase.firestore.FieldPath('disciplines', 'mixed', 'scores', 'r1-1'),
+        { raceId: 'r1-1', homeSlot: 1, awaySlot: 2, homeOutcome: 'win', awayOutcome: 'loss' },
+        'updatedAt',
+        serverTimestamp()
+      )
+    );
+    await assertSucceeds(eventDoc().update({ 'disciplines.mixed.phase': 'group-stage', updatedAt: serverTimestamp() }));
+    await assertSucceeds(eventDoc().update({ raceOrder: 'northern', updatedAt: serverTimestamp() }));
+  });
+
+  it('lets a v2 round hold 30 teams but not 31', async () => {
+    await assertSucceeds(eventDoc().update({ 'disciplines.mixed.teams': teamsOf(30), updatedAt: serverTimestamp() }));
+    await assertFails(eventDoc().update({ 'disciplines.board.teams': teamsOf(31), updatedAt: serverTimestamp() }));
+  });
+
+  it('rejects creating a v2 round with a 31-team discipline', async () => {
+    const event = newEvent(APPROVED_UID);
+    await assertFails(
+      approvedDb()
+        .collection('events')
+        .add({ ...event, disciplines: { ...event.disciplines, mixed: { ...emptyDiscipline(), teams: teamsOf(31) } } })
+    );
+  });
+
+  it('still lets a round without formatVersion hold and update 31 teams', async () => {
+    await seedLegacyEvent();
+    await assertSucceeds(eventDoc().update({ 'disciplines.mixed.teams': teamsOf(31), updatedAt: serverTimestamp() }));
+    await assertSucceeds(eventDoc().update({ 'disciplines.mixed.phase': 'group-stage', updatedAt: serverTimestamp() }));
   });
 });
 
