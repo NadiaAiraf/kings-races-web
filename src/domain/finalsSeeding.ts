@@ -24,7 +24,11 @@ function parsePositionWord(word: string): number | null {
     case 'fourth':
       return 3;
     case '5th':
+    case 'fifth':
       return 4;
+    case '6th':
+    case 'sixth':
+      return 5;
     case 'loser':
     case 'last':
       return -1;
