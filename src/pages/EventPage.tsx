@@ -7,6 +7,7 @@ import { ErrorBoundary } from '../components/shared/ErrorBoundary';
 import { startEventSync } from '../events/eventSync';
 import { subscribeEvent, writeDisciplineChanges, writeRaceOrder } from '../events/eventsRepo';
 import { RaceOrderContext } from '../events/raceOrder';
+import { FORMAT_VERSION_LABELS } from '../domain/formatVersion';
 import type { RaceOrderOption } from '../domain/combinedRaceOrder';
 import { EventInfoContext } from '../events/eventInfo';
 import { DISCIPLINE_KEYS, type EventDetail } from '../events/eventDoc';
@@ -196,6 +197,7 @@ function EventView({ id, onRetry }: { id: string; onRetry: () => void }) {
   const subtitle = [
     event.round && `${leagueName(event.round.league)} ${seasonIdLabel(event.round.seasonId)}`,
     formatEventDate(event.date),
+    FORMAT_VERSION_LABELS[event.formatVersion],
     !isApproved && 'View only',
   ]
     .filter(Boolean)

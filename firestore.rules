@@ -7,6 +7,12 @@ rules_version = '2';
 // Event shape must match buildNewEventDoc and FirestoreDiscipline in
 // src/events/eventDoc.ts (scores and tiebreaks are maps keyed by race id /
 // group so concurrent scorers write separate fields).
+//
+// formatVersion picks a round's race sheets ('v1.4' or 'v2', see
+// src/domain/formatVersion.ts). It is optional on create (rounds created
+// before v2, or by an older cached app, lack it and read as v1.4) and
+// write-once: no update may add, change or delete it. A v2 round holds at
+// most 30 teams per discipline, a v1.4 round 31.
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -53,17 +59,24 @@ service cloud.firestore {
     // tiebreakRaces is optional like notes, keyed by tiebreak group key: at
     // most about 8 Round 1 plus 8 Round 2 groups. Tie-break results live in
     // scores under tb- ids, which need no rule of their own.
-    function isValidDiscipline(d) {
+    // maxTeams is the largest race sheet of the round's version (maxTeams()).
+    function isValidDiscipline(d, maxTeams) {
       return d is map
         && d.keys().hasOnly(['teams', 'phase', 'scores', 'manualTiebreaks', 'placings', 'notes', 'tiebreakRaces'])
         && d.teams is list
-        && d.teams.size() <= 31
+        && d.teams.size() <= maxTeams
         && d.phase in ['setup', 'group-stage', 'round-two', 'finals', 'complete']
         && d.scores is map
         && d.manualTiebreaks is map
         && (!('placings' in d) || d.placings is map)
         && (!('notes' in d) || (d.notes is map && d.notes.size() <= 200))
         && (!('tiebreakRaces' in d) || (d.tiebreakRaces is map && d.tiebreakRaces.size() <= 32));
+    }
+
+    // Largest team count with a race sheet in the round's version. Must match
+    // TEAM_COUNT_RANGE in src/domain/formatVersion.ts.
+    function maxTeams(data) {
+      return data.get('formatVersion', 'v1.4') == 'v2' ? 30 : 31;
     }
 
     function hasValidFields(data) {
@@ -75,9 +88,9 @@ service cloud.firestore {
         && data.disciplines is map
         && data.disciplines.keys().hasOnly(['mixed', 'board', 'ladies'])
         && data.disciplines.keys().hasAll(['mixed', 'board', 'ladies'])
-        && isValidDiscipline(data.disciplines.mixed)
-        && isValidDiscipline(data.disciplines.board)
-        && isValidDiscipline(data.disciplines.ladies);
+        && isValidDiscipline(data.disciplines.mixed, maxTeams(data))
+        && isValidDiscipline(data.disciplines.board, maxTeams(data))
+        && isValidDiscipline(data.disciplines.ladies, maxTeams(data));
     }
 
     // Teams decide which slot each result belongs to, so they may only change
@@ -104,8 +117,10 @@ service cloud.firestore {
       allow list: if request.query.limit <= 40;
 
       allow create: if isApproved()
-        && request.resource.data.keys().hasOnly(eventKeys().concat(seasonRoundKeys()))
+        && request.resource.data.keys().hasOnly(eventKeys().concat(seasonRoundKeys()).concat(['formatVersion']))
         && request.resource.data.keys().hasAll(eventKeys())
+        && (!('formatVersion' in request.resource.data)
+          || request.resource.data.formatVersion in ['v1.4', 'v2'])
         && hasValidSeasonRound(eventId, request.resource.data)
         && request.resource.data.createdBy == request.auth.uid
         && request.resource.data.createdAt == request.time
@@ -115,6 +130,8 @@ service cloud.firestore {
       // name and date stay editable for a future rename UI (console edits
       // bypass these rules anyway); createdBy/createdAt and the season
       // fields never change. Only approved users may set raceOrder.
+      // formatVersion is deliberately not in this list, which makes it
+      // write-once: adding, changing or deleting it is rejected.
       allow update: if isApproved()
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['name', 'date', 'updatedAt', 'disciplines', 'raceOrder'])

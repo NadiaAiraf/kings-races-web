@@ -166,6 +166,16 @@ export function AllRacesDisciplineSection({
 
   function finals(): ReactNode {
     if (stoppedEarly) return note('Not raced: the round was stopped early.');
+    if (cheatSheetFor(state)?.finals.length === 0) {
+      // v2 9 teams: places come straight from Round 2.
+      if (finalsState?.finalsPhase === 'ready') {
+        return pointer(`Final standings ready to confirm on the ${label} tab.`);
+      }
+      if (finalsState?.finalsPhase === 'blocked-ties') {
+        return pointer(`Resolve tied standings on the ${label} tab before confirming the final standings.`);
+      }
+      return quiet('No finals in this format: places come from Round 2.');
+    }
     switch (finalsState?.finalsPhase) {
       case 'confirmed':
       case 'all-scored':

@@ -12,6 +12,8 @@ import { RoundHeader } from './RoundHeader';
 import { roundOneGroupLabel } from './allRacesCards';
 import { FinalsBlockedBanner } from '../finals/FinalsBlockedBanner';
 import { FinalsReadyBanner } from '../finals/FinalsReadyBanner';
+import { NoFinalsConfirm } from '../finals/NoFinalsConfirm';
+import { TEAM_COUNT_RANGE } from '../../domain/formatVersion';
 import { GroupTiebreaks, type TiebreakGroup } from '../standings/GroupTiebreaks';
 import { r2TiebreakKey } from '../../hooks/groupOrder';
 import { headToHeadDefault, seedOfSlot } from '../../domain/headToHead';
@@ -36,7 +38,7 @@ interface RaceListViewProps {
 }
 
 export function RaceListView({ discipline }: RaceListViewProps) {
-  const { teams, scores, structure, phase, manualTiebreaks } = useDisciplineState(discipline);
+  const { teams, scores, structure, phase, manualTiebreaks, formatVersion } = useDisciplineState(discipline);
   const resultsOnly = useEventStore((s) => isResultsOnly(s.disciplines[discipline]));
   // Read-only: another result could make it resolvable and silently swap
   // the officials' places for computed ones.
@@ -149,7 +151,7 @@ export function RaceListView({ discipline }: RaceListViewProps) {
       <div className="flex flex-col items-center justify-center py-12">
         <h3 className="text-lg font-semibold text-slate-900">Add teams first</h3>
         <p className="text-sm text-slate-500 mt-1">
-          Enter at least 4 teams to see the race schedule.
+          Enter at least {TEAM_COUNT_RANGE[formatVersion ?? 'v1.4'].min} teams to see the race schedule.
         </p>
       </div>
     );
@@ -294,6 +296,36 @@ export function RaceListView({ discipline }: RaceListViewProps) {
               Round 2 &mdash; {structure.roundTwoRaceCount} races, seeded from Round 1
               results
             </p>
+          )}
+        </>
+      )}
+
+      {/* No finals (v2 9 teams): places come straight from Round 2 */}
+      {structure.finals.length === 0 && hasR2 && (
+        <>
+          <RoundHeader label="Final standings" isActive={phase === 'finals'} />
+          {stoppedEarly ? null : finalsState && (
+            <>
+              {finalsState.finalsPhase !== 'ready' && (
+                <NoFinalsConfirm finalsPhase={finalsState.finalsPhase} onConfirm={() => {}} />
+              )}
+              {(finalsState.finalsPhase === 'blocked-ties' ||
+                finalsState.finalsPhase === 'ready') && (
+                <GroupTiebreaks
+                  discipline={discipline}
+                  groups={finalsTiebreakGroups}
+                  manualTiebreaks={manualTiebreaks}
+                  teamNames={teamMap}
+                  canChange={!finalsStarted}
+                />
+              )}
+              {finalsState.finalsPhase === 'ready' && (
+                <NoFinalsConfirm
+                  finalsPhase="ready"
+                  onConfirm={() => setDisciplinePhase(discipline, 'finals')}
+                />
+              )}
+            </>
           )}
         </>
       )}
