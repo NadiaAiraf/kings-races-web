@@ -59,10 +59,15 @@ service cloud.firestore {
     // tiebreakRaces is optional like notes, keyed by tiebreak group key: at
     // most about 8 Round 1 plus 8 Round 2 groups. Tie-break results live in
     // scores under tb- ids, which need no rule of their own.
+    // resultsConfirmed is optional and only written once an official confirms
+    // results. Rules cannot enforce the lock: an official may unlock a
+    // confirmed discipline on one device (session-only UI state) and must
+    // still be able to write, so the lock is accidental-edit protection in
+    // the app, not access control.
     // maxTeams is the largest race sheet of the round's version (maxTeams()).
     function isValidDiscipline(d, maxTeams) {
       return d is map
-        && d.keys().hasOnly(['teams', 'phase', 'scores', 'manualTiebreaks', 'placings', 'notes', 'tiebreakRaces'])
+        && d.keys().hasOnly(['teams', 'phase', 'scores', 'manualTiebreaks', 'placings', 'notes', 'tiebreakRaces', 'resultsConfirmed'])
         && d.teams is list
         && d.teams.size() <= maxTeams
         && d.phase in ['setup', 'group-stage', 'round-two', 'finals', 'complete']
@@ -70,7 +75,8 @@ service cloud.firestore {
         && d.manualTiebreaks is map
         && (!('placings' in d) || d.placings is map)
         && (!('notes' in d) || (d.notes is map && d.notes.size() <= 200))
-        && (!('tiebreakRaces' in d) || (d.tiebreakRaces is map && d.tiebreakRaces.size() <= 32));
+        && (!('tiebreakRaces' in d) || (d.tiebreakRaces is map && d.tiebreakRaces.size() <= 32))
+        && (!('resultsConfirmed' in d) || d.resultsConfirmed is bool);
     }
 
     // Largest team count with a race sheet in the round's version. Must match

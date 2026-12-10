@@ -149,6 +149,19 @@ export const useEventStore = create<EventStoreState & EventStoreActions>()(
         };
       }),
 
+    // Not lock-guarded: the per-device unlock is UI state the store cannot
+    // see, so the UI (DisciplineEditAccess) is the guard.
+    confirmResults: (discipline: DisciplineKey) =>
+      set((state) => ({
+        disciplines: {
+          ...state.disciplines,
+          [discipline]: {
+            ...state.disciplines[discipline],
+            resultsConfirmed: true,
+          },
+        },
+      })),
+
     // Keeps the round's race sheet version, which belongs to the event doc.
     resetDiscipline: (discipline: DisciplineKey) =>
       set((state) => {

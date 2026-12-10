@@ -91,6 +91,8 @@ export interface FirestoreDiscipline {
   notes?: Record<string, string>;
   /** Optional: only written when a group has tie-break races, so event create and reset stay valid under rules without it. */
   tiebreakRaces?: Record<string, number[]>;
+  /** Optional: only written when true, once an official confirms the results. */
+  resultsConfirmed?: boolean;
 }
 
 /**
@@ -151,6 +153,7 @@ export function toFirestoreDiscipline(state: DisciplineState): FirestoreDiscipli
     placings: state.placings,
     ...(Object.keys(state.notes).length > 0 && { notes: state.notes }),
     ...(Object.keys(state.tiebreakRaces).length > 0 && { tiebreakRaces: state.tiebreakRaces }),
+    ...(state.resultsConfirmed && { resultsConfirmed: true }),
   };
 }
 
@@ -213,6 +216,8 @@ export function parseDiscipline(raw: unknown, version: FormatVersion = 'v1.4'): 
     notes,
     tiebreakRaces: tiebreakRaces as Record<string, number[]>,
     ...(version === 'v2' && { formatVersion: version }),
+    // Only a confirmed discipline carries the flag, so legacy state is unchanged.
+    ...(raw.resultsConfirmed === true && { resultsConfirmed: true }),
   };
 }
 
@@ -304,6 +309,7 @@ const isInitialDiscipline = (state: DisciplineState) =>
   Object.keys(state.placings).length === 0 &&
   Object.keys(state.notes).length === 0 &&
   Object.keys(state.tiebreakRaces).length === 0 &&
+  !state.resultsConfirmed &&
   state.phase === 'setup';
 
 /**
@@ -328,6 +334,9 @@ export function diffDiscipline(prev: DisciplineState, next: DisciplineState): Di
   }
   if (prev.phase !== next.phase) {
     changes.push({ path: ['phase'], value: next.phase });
+  }
+  if (!!prev.resultsConfirmed !== !!next.resultsConfirmed) {
+    changes.push({ path: ['resultsConfirmed'], value: next.resultsConfirmed ? true : undefined });
   }
 
   const prevScores = new Map(prev.scores.map((s) => [s.raceId, s]));

@@ -19,6 +19,8 @@ export interface EventStoreActions {
    * them off. Either way the group's tie-break results are removed.
    */
   setTiebreakRaces: (discipline: DisciplineKey, groupKey: string, slots: number[] | null) => void;
+  /** Marks the discipline's results confirmed; written to Firestore so every device locks it. */
+  confirmResults: (discipline: DisciplineKey) => void;
   resetDiscipline: (discipline: DisciplineKey) => void;
   resetEvent: () => void;
 }
