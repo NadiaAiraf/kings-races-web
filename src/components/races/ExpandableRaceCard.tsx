@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { clsx } from 'clsx';
 import type { DisciplineKey, RaceOutcome, Score } from '../../domain/types';
 import { DISCIPLINE_LABELS } from '../../domain/csvExport';
@@ -96,6 +97,28 @@ export function ExpandableRaceCard({
   const interactive = canEdit && !disabled;
   // isExpanded already requires canEdit, so only officials get the editor.
   const isEditingNote = isExpanded && !!onNoteChange;
+
+  // Unsaved note text. Blur saves it, but the textarea can also unmount
+  // without a blur (another device confirms results, locking this card), so
+  // the editor saves any draft as it closes.
+  const draftRef = useRef<string | null>(null);
+  const latest = useRef({ note, onNoteChange });
+  useEffect(() => {
+    latest.current = { note, onNoteChange };
+  });
+  useEffect(() => {
+    // Another device changed the note: the textarea remounts with it.
+    draftRef.current = null;
+  }, [note]);
+  useEffect(() => {
+    if (!isEditingNote) return;
+    return () => {
+      const draft = draftRef.current;
+      draftRef.current = null;
+      const { note: saved, onNoteChange: save } = latest.current;
+      if (draft !== null && draft.trim() !== (saved ?? '')) save?.(raceId, draft);
+    };
+  }, [isEditingNote, raceId]);
   const canClear = interactive && isExpanded && !!score && !!onClear;
 
   function handleScore(team: 'home' | 'away', outcome: 'win' | 'dsq') {
@@ -270,7 +293,11 @@ export function ExpandableRaceCard({
             rows={2}
             defaultValue={note ?? ''}
             className="w-full text-sm border border-slate-300 rounded-sm p-2 focus-visible:ring-2 focus-visible:ring-brand-600"
+            onChange={(e) => {
+              draftRef.current = e.currentTarget.value;
+            }}
             onBlur={(e) => {
+              draftRef.current = null;
               if (e.currentTarget.value.trim() !== (note ?? '')) {
                 onNoteChange(raceId, e.currentTarget.value);
               }

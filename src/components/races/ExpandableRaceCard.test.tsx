@@ -147,6 +147,22 @@ describe('ExpandableRaceCard notes', () => {
     expect(saved).toEqual([['fin-1', 'Late start']]);
   });
 
+  it('keeps the draft across re-renders with a new onNoteChange', () => {
+    const saved: string[] = [];
+    const render1 = (canEdit: boolean) => (
+      <EditAccessContext.Provider value={canEdit}>
+        <ExpandableRaceCard {...baseProps} onNoteChange={(_id, text) => saved.push(text)} />
+      </EditAccessContext.Provider>
+    );
+    const { rerender } = render(render1(true));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Race note' }), {
+      target: { value: 'Gate 3' },
+    });
+    rerender(render1(true));
+    rerender(render1(false));
+    expect(saved).toEqual(['Gate 3']);
+  });
+
   it('does not save an unchanged note when editing is taken away', () => {
     const saved: string[] = [];
     const props = { note: 'Kept', onNoteChange: (_id: string, text: string) => saved.push(text) };
