@@ -118,7 +118,8 @@ The app needs `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBA
 - Tests are colocated as `*.test.ts(x)` beside the source; Firestore rules tests live in `rules/`
 - Pure race logic lives in `src/domain` and is unit tested
 - Components that render a mutating control call `useCanEdit()` and hide it themselves; Firestore rules are the real access control
-- Destructive actions go through `ConfirmDialog` and soft delete (rounds are archived to `deletedEvents`)
+- Destructive actions, including every Clear result, go through `ConfirmDialog` and soft delete (rounds are archived to `deletedEvents`)
+- A discipline whose results an official confirmed (`resultsConfirmed`) is locked: `DisciplineEditAccess` (src/auth/resultsLock.tsx) re-provides `useCanEdit()` as false until an official unlocks it on their device for the session; rules cannot enforce it
 - Conventional Commits with the quick-task scope, e.g. `feat(quick-261027-noe): ...`; a failing `test(...)` commit lands before the `feat(...)` commit
 - Branches are `af/<brief-descriptor>`, merged to `master` by PR
 - CI must pass (lint, tests, build, rules tests, pnpm audit) before the GitHub Pages deploy runs
@@ -138,7 +139,7 @@ The app needs `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBA
 - `src/hooks/` - derived-state hooks (standings, R2, finals, final results, current race, round fold, discipline state)
 - `src/components/{finals,layout,races,results,scoring,season,shared,standings,teams}` - UI components
 - `src/pages/` - route pages
-- `rules/` - Firestore rules tests; `firestore.rules` - security rules (events, deletedEvents, seasons, seasons/{seasonId}/leagues/{league}, approvedUsers); events keep `formatVersion` write-once and cap v2 rounds at 30 teams (v1.4 at 31)
+- `rules/` - Firestore rules tests; `firestore.rules` - security rules (events, deletedEvents, seasons, seasons/{seasonId}/leagues/{league}, approvedUsers); events keep `formatVersion` write-once and cap v2 rounds at 30 teams (v1.4 at 31); a discipline may carry an optional boolean `resultsConfirmed`
 - `.github/workflows/` - `ci.yml` (lint, tests, build, rules tests, dependency audit) and `deploy.yml` (GitHub Pages)
 
 Data flow: Firestore snapshot -> `startEventSync` -> Zustand `eventStore` -> hooks derive standings and brackets -> components. Writes go back to Firestore through `eventSync`, which drops them for users who cannot edit.
