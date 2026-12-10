@@ -127,6 +127,40 @@ describe('ExpandableRaceCard notes', () => {
     expect(screen.getByRole('textbox', { name: 'Race note' }).getAttribute('maxLength')).toBe('200');
   });
 
+  it('saves a typed note when editing is taken away before the textarea loses focus', () => {
+    // Another device confirms results: the lock turns useCanEdit() false and the
+    // textarea unmounts without a blur.
+    const saved: [string, string][] = [];
+    const props = { onNoteChange: (raceId: string, text: string) => saved.push([raceId, text]) };
+    const { rerender } = renderCard(props);
+    fireEvent.change(screen.getByRole('textbox', { name: 'Race note' }), {
+      target: { value: 'Late start' },
+    });
+
+    rerender(
+      <EditAccessContext.Provider value={false}>
+        <ExpandableRaceCard {...baseProps} {...props} />
+      </EditAccessContext.Provider>
+    );
+
+    expect(screen.queryByRole('textbox', { name: 'Race note' })).toBeNull();
+    expect(saved).toEqual([['fin-1', 'Late start']]);
+  });
+
+  it('does not save an unchanged note when editing is taken away', () => {
+    const saved: string[] = [];
+    const props = { note: 'Kept', onNoteChange: (_id: string, text: string) => saved.push(text) };
+    const { rerender } = renderCard(props);
+
+    rerender(
+      <EditAccessContext.Provider value={false}>
+        <ExpandableRaceCard {...baseProps} {...props} />
+      </EditAccessContext.Provider>
+    );
+
+    expect(saved).toEqual([]);
+  });
+
   it('saves the typed note when the textarea loses focus', () => {
     const saved: [string, string][] = [];
     renderCard({ onNoteChange: (raceId: string, text: string) => saved.push([raceId, text]) });
