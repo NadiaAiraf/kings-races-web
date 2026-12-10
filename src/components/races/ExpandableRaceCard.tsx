@@ -1,8 +1,10 @@
+import { useEffect, useRef } from 'react';
 import { clsx } from 'clsx';
 import type { DisciplineKey, RaceOutcome, Score } from '../../domain/types';
 import { DISCIPLINE_LABELS } from '../../domain/csvExport';
 import { DISCIPLINE_ACCENT } from '../shared/disciplineAccent';
 import { OutcomeButton } from '../scoring/OutcomeButton';
+import { ConfirmDialog } from '../shared/ConfirmDialog';
 import { useCanEdit } from '../../auth/editAccess';
 import { MAX_NOTE_LENGTH } from '../../events/eventDoc';
 
@@ -95,6 +97,28 @@ export function ExpandableRaceCard({
   const interactive = canEdit && !disabled;
   // isExpanded already requires canEdit, so only officials get the editor.
   const isEditingNote = isExpanded && !!onNoteChange;
+
+  // Unsaved note text. Blur saves it, but the textarea can also unmount
+  // without a blur (another device confirms results, locking this card), so
+  // the editor saves any draft as it closes.
+  const draftRef = useRef<string | null>(null);
+  const latest = useRef({ note, onNoteChange });
+  useEffect(() => {
+    latest.current = { note, onNoteChange };
+  });
+  useEffect(() => {
+    // Another device changed the note: the textarea remounts with it.
+    draftRef.current = null;
+  }, [note]);
+  useEffect(() => {
+    if (!isEditingNote) return;
+    return () => {
+      const draft = draftRef.current;
+      draftRef.current = null;
+      const { note: saved, onNoteChange: save } = latest.current;
+      if (draft !== null && draft.trim() !== (saved ?? '')) save?.(raceId, draft);
+    };
+  }, [isEditingNote, raceId]);
   const canClear = interactive && isExpanded && !!score && !!onClear;
 
   function handleScore(team: 'home' | 'away', outcome: 'win' | 'dsq') {
@@ -160,16 +184,21 @@ export function ExpandableRaceCard({
           <span className="text-xs font-semibold text-brand-600 dark:text-brand-400">FINAL</span>
         )}
         {canClear && (
-          <button
-            type="button"
-            className="ml-auto -my-3 min-h-[44px] min-w-[44px] px-2 text-sm font-medium text-red-700 dark:text-red-400 hover:text-red-800 rounded-sm focus-visible:ring-2 focus-visible:ring-brand-600"
-            onClick={(e) => {
-              e.stopPropagation();
-              onClear(raceId);
-            }}
-          >
-            Clear result
-          </button>
+          // The dialog renders inline inside this clickable card, so its
+          // clicks must not toggle the card. Keys are left to bubble: the
+          // card has no key handler, and the dialog's Escape listener is on
+          // document.
+          <span className="ml-auto" onClick={(e) => e.stopPropagation()}>
+            <ConfirmDialog
+              unstyledTrigger
+              triggerLabel="Clear result"
+              title="Clear this result?"
+              description={`This removes the result of ${raceLabel}: ${homeTeamName} v ${awayTeamName} for everyone. Standings, Round 2 groups, finals and final placings can change.`}
+              confirmLabel="Clear"
+              onConfirm={() => onClear(raceId)}
+              className="-my-3 min-h-[44px] min-w-[44px] px-2 text-sm font-medium text-red-700 dark:text-red-400 hover:text-red-800 rounded-sm focus-visible:ring-2 focus-visible:ring-brand-600"
+            />
+          </span>
         )}
       </div>
 
@@ -264,7 +293,11 @@ export function ExpandableRaceCard({
             rows={2}
             defaultValue={note ?? ''}
             className="w-full text-sm border border-slate-300 rounded-sm p-2 focus-visible:ring-2 focus-visible:ring-brand-600"
+            onChange={(e) => {
+              draftRef.current = e.currentTarget.value;
+            }}
             onBlur={(e) => {
+              draftRef.current = null;
               if (e.currentTarget.value.trim() !== (note ?? '')) {
                 onNoteChange(raceId, e.currentTarget.value);
               }

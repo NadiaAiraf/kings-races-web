@@ -233,6 +233,19 @@ describe('eventStore', () => {
     });
   });
 
+  describe('confirmResults', () => {
+    it('marks the discipline confirmed and changes nothing else', () => {
+      store().setTeams('mixed', [{ slot: 1, name: 'A' }]);
+      store().setDisciplinePhase('mixed', 'complete');
+      const before = store().disciplines;
+      store().confirmResults('mixed');
+      const after = store().disciplines;
+      expect(after.mixed).toEqual({ ...before.mixed, resultsConfirmed: true });
+      expect(after.board).toBe(before.board);
+      expect(after.ladies).toBe(before.ladies);
+    });
+  });
+
   describe('resetDiscipline', () => {
     it('keeps the round race sheet version', () => {
       useEventStore.setState({
@@ -257,6 +270,12 @@ describe('eventStore', () => {
       store().setNote('mixed', 'r1-1', 'late start');
       store().resetDiscipline('mixed');
       expect(store().disciplines.mixed.notes).toEqual({});
+    });
+
+    it('clears the results confirmation', () => {
+      store().confirmResults('mixed');
+      store().resetDiscipline('mixed');
+      expect(store().disciplines.mixed).not.toHaveProperty('resultsConfirmed');
     });
 
     it('clears tie-break races', () => {

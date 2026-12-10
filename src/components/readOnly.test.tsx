@@ -9,6 +9,7 @@ import { FinalsReadyBanner } from './finals/FinalsReadyBanner';
 import { TiebreakResolver } from './standings/TiebreakResolver';
 import { FinalsMatchupCard } from './finals/FinalsMatchupCard';
 import { OutcomeButton } from './scoring/OutcomeButton';
+import { CONFIRM_GUARD_MS } from './shared/ConfirmDialog';
 import type { ResolvedFinalsMatchupWithNames } from '../hooks/useFinalsState';
 
 const renderWithAccess = (ui: ReactNode, canEdit: boolean) =>
@@ -245,6 +246,53 @@ describe('read-only mode', () => {
         false
       );
       expect(screen.queryByText('Edit')).toBeNull();
+    });
+
+    const scoredFinal = {
+      ...finalsMatchup,
+      score: { raceId: 'fin-0', homeSlot: 1, awaySlot: 2, homeOutcome: 'win', awayOutcome: 'loss' } as const,
+    };
+    const storedFinal = () =>
+      useEventStore.getState().disciplines.mixed.scores.find((s) => s.raceId === 'fin-0');
+
+    it("asks before Edit clears a final's result, and keeps it on Cancel", () => {
+      useEventStore.getState().recordResult('mixed', scoredFinal.score);
+      renderWithAccess(
+        <FinalsMatchupCard matchup={scoredFinal} discipline="mixed" isActive canScore />,
+        true
+      );
+      fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+      const dialog = screen.getByRole('alertdialog');
+      expect(dialog.textContent).toMatch(/1st\/2nd/);
+      expect(storedFinal()).toBeDefined();
+
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+      expect(screen.queryByRole('alertdialog')).toBeNull();
+      expect(storedFinal()).toBeDefined();
+    });
+
+    it("clears a final's result once Edit is confirmed", () => {
+      vi.useFakeTimers();
+      useEventStore.getState().recordResult('mixed', scoredFinal.score);
+      const { rerender } = renderWithAccess(
+        <FinalsMatchupCard matchup={scoredFinal} discipline="mixed" isActive canScore />,
+        true
+      );
+      fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+      const dialog = screen.getByRole('alertdialog');
+      act(() => vi.advanceTimersByTime(CONFIRM_GUARD_MS));
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Clear result' }));
+      expect(storedFinal()).toBeUndefined();
+
+      // The card re-renders unscored with no outcome selected.
+      rerender(
+        <EditAccessContext.Provider value={true}>
+          <FinalsMatchupCard matchup={finalsMatchup} discipline="mixed" isActive canScore />
+        </EditAccessContext.Provider>
+      );
+      for (const button of screen.getAllByRole('button', { name: 'Win' })) {
+        expect(button.getAttribute('aria-pressed')).not.toBe('true');
+      }
     });
   });
 });

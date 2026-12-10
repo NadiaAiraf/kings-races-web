@@ -13,6 +13,7 @@ import {
 import { getCheatSheet } from '../../domain/cheatSheets';
 import type { DisciplineKey, DisciplineState, RaceMatchup, Score } from '../../domain/types';
 import { AllRacesListView } from './AllRacesListView';
+import { CONFIRM_GUARD_MS } from '../shared/ConfirmDialog';
 
 const MIXED_RACES = getCheatSheet(8).roundOneRaces;
 const FOUR_TEAM_RACES = getCheatSheet(4).roundOneRaces;
@@ -83,6 +84,14 @@ const follows = (later: Element, earlier: Element) =>
   (earlier.compareDocumentPosition(later) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
 
 const section = (name: string) => within(screen.getByRole('region', { name }));
+
+/** Confirms an open Clear result dialog once the double-tap guard has passed. */
+function confirmClear() {
+  const dialog = screen.getByRole('alertdialog');
+  const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + CONFIRM_GUARD_MS);
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Clear' }));
+  clock.mockRestore();
+}
 
 /** The accessible label of `race`'s card, using that discipline's team names. */
 function cardLabel(discipline: DisciplineKey, race: RaceMatchup) {
@@ -200,6 +209,7 @@ describe('All races list', () => {
 
     fireEvent.click(card('Ladies', first));
     fireEvent.click(section('Round 1 Ladies').getByRole('button', { name: 'Clear result' }));
+    confirmClear();
 
     const { disciplines } = useEventStore.getState();
     const raceId = `r1-${first.raceNum}`;
@@ -214,6 +224,7 @@ describe('All races list', () => {
 
     fireEvent.click(card('Ladies', first));
     fireEvent.click(section('Round 1 Ladies').getByRole('button', { name: 'Clear result' }));
+    confirmClear();
 
     expect(isExpanded(card('Ladies', first))).toBe(true);
   });

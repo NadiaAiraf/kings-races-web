@@ -6,6 +6,7 @@ import { getComplement, getDisabledOutcomes } from '../../domain/scoringHelpers'
 import type { DisciplineKey, RaceOutcome } from '../../domain/types';
 import type { ResolvedFinalsMatchupWithNames } from '../../hooks/useFinalsState';
 import { useCanEdit } from '../../auth/editAccess';
+import { ConfirmDialog } from '../shared/ConfirmDialog';
 
 interface FinalsMatchupCardProps {
   matchup: ResolvedFinalsMatchupWithNames;
@@ -193,13 +194,15 @@ export const FinalsMatchupCard = forwardRef<HTMLDivElement, FinalsMatchupCardPro
               </span>
             </div>
             {canScore && (
-              <button
-                type="button"
-                onClick={handleEdit}
+              <ConfirmDialog
+                unstyledTrigger
+                triggerLabel="Edit"
+                title="Clear this final's result?"
+                description={`This removes the result of ${matchup.label} for everyone so it can be scored again. Final placings can change.`}
+                confirmLabel="Clear result"
+                onConfirm={handleEdit}
                 className="text-sm text-slate-500 min-h-14 px-2 focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
-              >
-                Edit
-              </button>
+              />
             )}
           </div>
         )}

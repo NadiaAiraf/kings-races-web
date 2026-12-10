@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, useLocation, useNavigationType } from 'react-router';
 import { EditAccessContext } from '../../auth/editAccess';
+import { ResultsUnlockProvider } from '../../auth/resultsLock';
 import { useEventStore } from '../../store/eventStore';
 import { AppShell } from './AppShell';
 import { createInitialDisciplines } from '../../store/initialState';
@@ -270,5 +271,64 @@ describe('AppShell All races view', () => {
     expect(search().get('v')).toBe('races');
     expect(isSelected('Ladies')).toBe(true);
     expect(useEventStore.getState().activeDiscipline).toBe('ladies');
+  });
+});
+
+describe('AppShell confirmed results', () => {
+  const firstRace = getCheatSheet(8).roundOneRaces[0];
+
+  function firstCardLabel() {
+    const { teams } = useEventStore.getState().disciplines.mixed;
+    const name = (slot: number) => teams.find((t) => t.slot === slot)!.name;
+    return `Race ${firstRace.raceNum}: ${name(firstRace.homeSlot)} versus ${name(firstRace.awaySlot)}`;
+  }
+
+  beforeEach(() => {
+    Element.prototype.scrollIntoView = vi.fn();
+    useEventStore.getState().resetEvent();
+    useEventStore.setState({
+      disciplines: {
+        ...createInitialDisciplines(),
+        mixed: { ...playedDiscipline(8), resultsConfirmed: true },
+      },
+    });
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it('locks a confirmed discipline for an official until unlocked on this device', () => {
+    // EventPage mounts the unlock provider around AppShell.
+    render(
+      <MemoryRouter initialEntries={['/events/e1?d=mixed&v=races']}>
+        <EditAccessContext.Provider value={true}>
+          <ResultsUnlockProvider>
+            <AppShell />
+          </ResultsUnlockProvider>
+        </EditAccessContext.Provider>
+      </MemoryRouter>,
+    );
+
+    // The Teams tab follows the official's own access, not the lock.
+    expect(screen.getByRole('tab', { name: 'Teams' })).toBeTruthy();
+    expect(screen.getByText('Results confirmed')).toBeTruthy();
+    // A completed round folds Round 1; opening the fold is viewing, not editing.
+    fireEvent.click(screen.getByRole('button', { name: 'Round 1' }));
+    const card = screen.getByLabelText(firstCardLabel());
+    expect(card.getAttribute('role')).toBeNull();
+    fireEvent.click(card);
+    expect(screen.queryByRole('button', { name: 'Clear result' })).toBeNull();
+
+    const now = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(now);
+    fireEvent.click(screen.getByRole('button', { name: 'Unlock to edit' }));
+    clock.mockReturnValue(now + 1000);
+    fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Unlock' }));
+
+    fireEvent.click(screen.getByLabelText(firstCardLabel()));
+    expect(screen.getByRole('button', { name: 'Clear result' })).toBeTruthy();
+    expect(useEventStore.getState().disciplines.mixed.resultsConfirmed).toBe(true);
   });
 });

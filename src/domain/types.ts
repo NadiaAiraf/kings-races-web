@@ -93,6 +93,13 @@ export interface DisciplineState {
    * event doc like teamCount, never written into a discipline.
    */
   formatVersion?: FormatVersion;
+  /**
+   * An official confirmed the final results, which locks the discipline on
+   * every device until unlocked on one (see src/auth/resultsLock.tsx).
+   * Absent means not confirmed (legacy rounds). Only meaningful in phase
+   * 'complete'.
+   */
+  resultsConfirmed?: boolean;
 }
 
 export interface EventState {

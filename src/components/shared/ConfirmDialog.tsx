@@ -10,6 +10,8 @@ interface ConfirmDialogProps {
   onConfirm: () => void;
   /** Applied to the trigger button. */
   className?: string;
+  /** Drop the default trigger look so className alone styles it (e.g. a link-style Clear result). */
+  unstyledTrigger?: boolean;
 }
 
 export const CONFIRM_GUARD_MS = 500;
@@ -21,6 +23,7 @@ export function ConfirmDialog({
   confirmLabel,
   onConfirm,
   className,
+  unstyledTrigger = false,
 }: ConfirmDialogProps) {
   const [open, setOpen] = useState(false);
   const openedAt = useRef(0);
@@ -56,7 +59,7 @@ export function ConfirmDialog({
         type="button"
         onClick={handleOpen}
         className={clsx(
-          'min-h-14 px-4 rounded-sm font-semibold text-sm bg-slate-100 text-slate-600',
+          !unstyledTrigger && 'min-h-14 px-4 rounded-sm font-semibold text-sm bg-slate-100 text-slate-600',
           className
         )}
       >
