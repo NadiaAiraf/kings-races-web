@@ -1,8 +1,9 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { EditAccessContext } from '../../auth/editAccess';
 import type { Score } from '../../domain/types';
 import { ExpandableRaceCard } from './ExpandableRaceCard';
+import { CONFIRM_GUARD_MS } from '../shared/ConfirmDialog';
 
 type ScoreResult = Parameters<CardProps['onScore']>[0];
 
@@ -28,6 +29,14 @@ const notRun: Score = {
   homeOutcome: 'not-run',
   awayOutcome: 'not-run',
 };
+
+/** Confirms the open dialog once the double-tap guard has passed. */
+function confirmDialog(label: string) {
+  const dialog = screen.getByRole('alertdialog');
+  const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + CONFIRM_GUARD_MS);
+  fireEvent.click(within(dialog).getByRole('button', { name: label }));
+  clock.mockRestore();
+}
 
 const renderCard = (props: Partial<CardProps>, canEdit = true) =>
   render(
@@ -190,7 +199,7 @@ describe('ExpandableRaceCard clear result', () => {
     expect(screen.queryByRole('button', { name: 'Clear result' })).toBeNull();
   });
 
-  it('clears the race when tapped without collapsing the card', () => {
+  it('asks before clearing, and clears only once confirmed, without toggling the card', () => {
     const cleared: string[] = [];
     const expanded: string[] = [];
     renderCard({
@@ -200,8 +209,49 @@ describe('ExpandableRaceCard clear result', () => {
     });
 
     fireEvent.click(screen.getByRole('button', { name: 'Clear result' }));
+    const dialog = screen.getByRole('alertdialog');
+    expect(cleared).toEqual([]);
+    expect(dialog.textContent).toMatch(/Race 2: Kings v Imperial/);
 
+    // A tap straight after opening is ignored.
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Clear' }));
+    expect(cleared).toEqual([]);
+
+    confirmDialog('Clear');
     expect(cleared).toEqual(['fin-1']);
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(expanded).toEqual([]);
+  });
+
+  it('keeps the result when the clear is cancelled', () => {
+    const cleared: string[] = [];
+    const expanded: string[] = [];
+    renderCard({
+      score: homeWin,
+      onClear: (raceId: string) => cleared.push(raceId),
+      onExpand: (raceId: string) => expanded.push(raceId),
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear result' }));
+    fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Cancel' }));
+
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(cleared).toEqual([]);
+    expect(expanded).toEqual([]);
+  });
+
+  it('does not toggle the card when Escape closes the dialog', () => {
+    const expanded: string[] = [];
+    renderCard({
+      score: homeWin,
+      onClear: () => {},
+      onExpand: (raceId: string) => expanded.push(raceId),
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear result' }));
+    fireEvent.keyDown(screen.getByRole('alertdialog'), { key: 'Escape' });
+
+    expect(screen.queryByRole('alertdialog')).toBeNull();
     expect(expanded).toEqual([]);
   });
 
@@ -214,6 +264,7 @@ describe('ExpandableRaceCard clear result', () => {
     });
 
     fireEvent.click(screen.getByRole('button', { name: 'Clear result' }));
+    confirmDialog('Clear');
 
     expect(cleared).toEqual(['fin-1']);
   });
