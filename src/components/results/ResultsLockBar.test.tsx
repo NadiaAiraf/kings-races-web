@@ -56,18 +56,18 @@ describe('ResultsLockBar', () => {
     }
   );
 
-  it('offers an official Confirm results and writes only after confirming', () => {
+  it('offers an official Confirm Mixed results and writes only after confirming', () => {
     seed({ phase: 'complete' });
     renderBar(true);
-    fireEvent.click(screen.getByRole('button', { name: 'Confirm results' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm Mixed results' }));
     const dialog = screen.getByRole('alertdialog');
-    expect(within(dialog).getByText('Confirm these results?')).toBeTruthy();
+    expect(within(dialog).getByText('Confirm Mixed results?')).toBeTruthy();
 
     // A double tap straight after opening is ignored.
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Confirm results' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Confirm' }));
     expect(store().disciplines.mixed.resultsConfirmed).toBeUndefined();
 
-    confirmIn(dialog, 'Confirm results');
+    confirmIn(dialog, 'Confirm');
     expect(store().disciplines.mixed.resultsConfirmed).toBe(true);
     expect(screen.getByText('Results confirmed')).toBeTruthy();
   });
