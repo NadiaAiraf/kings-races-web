@@ -3,6 +3,7 @@ import type { DisciplineKey, RaceOutcome, Score } from '../../domain/types';
 import { DISCIPLINE_LABELS } from '../../domain/csvExport';
 import { DISCIPLINE_ACCENT } from '../shared/disciplineAccent';
 import { OutcomeButton } from '../scoring/OutcomeButton';
+import { ConfirmDialog } from '../shared/ConfirmDialog';
 import { useCanEdit } from '../../auth/editAccess';
 import { MAX_NOTE_LENGTH } from '../../events/eventDoc';
 
@@ -160,16 +161,21 @@ export function ExpandableRaceCard({
           <span className="text-xs font-semibold text-brand-600 dark:text-brand-400">FINAL</span>
         )}
         {canClear && (
-          <button
-            type="button"
-            className="ml-auto -my-3 min-h-[44px] min-w-[44px] px-2 text-sm font-medium text-red-700 dark:text-red-400 hover:text-red-800 rounded-sm focus-visible:ring-2 focus-visible:ring-brand-600"
-            onClick={(e) => {
-              e.stopPropagation();
-              onClear(raceId);
-            }}
-          >
-            Clear result
-          </button>
+          // The dialog renders inline inside this clickable card, so its
+          // clicks must not toggle the card. Keys are left to bubble: the
+          // card has no key handler, and the dialog's Escape listener is on
+          // document.
+          <span className="ml-auto" onClick={(e) => e.stopPropagation()}>
+            <ConfirmDialog
+              unstyledTrigger
+              triggerLabel="Clear result"
+              title="Clear this result?"
+              description={`This removes the result of ${raceLabel}: ${homeTeamName} v ${awayTeamName} for everyone. Standings, Round 2 groups, finals and final placings can change.`}
+              confirmLabel="Clear"
+              onConfirm={() => onClear(raceId)}
+              className="-my-3 min-h-[44px] min-w-[44px] px-2 text-sm font-medium text-red-700 dark:text-red-400 hover:text-red-800 rounded-sm focus-visible:ring-2 focus-visible:ring-brand-600"
+            />
+          </span>
         )}
       </div>
 
