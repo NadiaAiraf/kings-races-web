@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useAuth } from '../auth/authContext';
 import { EditAccessContext } from '../auth/editAccess';
+import { ResultsUnlockProvider } from '../auth/resultsLock';
 import { AppShell } from '../components/layout/AppShell';
 import { ErrorBoundary } from '../components/shared/ErrorBoundary';
 import { startEventSync } from '../events/eventSync';
@@ -263,7 +264,10 @@ function EventView({ id, onRetry }: { id: string; onRetry: () => void }) {
             <RaceOrderContext.Provider
               value={{ order: currentOrder, setOrder: isApproved ? setRaceOrder : null }}
             >
-              <AppShell header={header} />
+              {/* Inside the keyed EventView: leaving or switching round relocks. */}
+              <ResultsUnlockProvider>
+                <AppShell header={header} />
+              </ResultsUnlockProvider>
             </RaceOrderContext.Provider>
           </ErrorBoundary>
         </EditAccessContext.Provider>

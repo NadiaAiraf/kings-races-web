@@ -5,6 +5,8 @@ import { DisciplineTabs, type DisciplineView } from './DisciplineTabs';
 import { SubTabs } from './SubTabs';
 import type { SubTabKey } from './SubTabs';
 import { useCanEdit } from '../../auth/editAccess';
+import { DisciplineEditAccess } from '../../auth/resultsLock';
+import { ResultsLockBar } from '../results/ResultsLockBar';
 import type { DisciplineKey } from '../../domain/types';
 import { ProgressBar } from '../shared/ProgressBar';
 import { TeamEntryView } from '../teams/TeamEntryView';
@@ -140,11 +142,16 @@ export function AppShell({ header }: AppShellProps) {
       />
       <SubTabs showTeams={canEdit} active={activeSubTab} onSelect={(v) => setParam('v', v)} />
       <main className="flex-1 overflow-y-auto px-4 py-4" role="tabpanel">
-        {activeSubTab === 'teams' && <TeamEntryView discipline={activeDiscipline} />}
-        {activeSubTab === 'races' && <RaceListView discipline={activeDiscipline} />}
-        {activeSubTab === 'standings' && (
-          <StandingsView discipline={activeDiscipline} />
-        )}
+        {/* Outside the lock, so it sees the official's own access. */}
+        <ResultsLockBar discipline={activeDiscipline} />
+        {/* A confirmed discipline is read-only until unlocked on this device. */}
+        <DisciplineEditAccess discipline={activeDiscipline}>
+          {activeSubTab === 'teams' && <TeamEntryView discipline={activeDiscipline} />}
+          {activeSubTab === 'races' && <RaceListView discipline={activeDiscipline} />}
+          {activeSubTab === 'standings' && (
+            <StandingsView discipline={activeDiscipline} />
+          )}
+        </DisciplineEditAccess>
       </main>
       <ProgressBar current={raceProgress} total={totalRaces} />
     </div>

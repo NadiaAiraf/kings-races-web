@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { ExpandableRaceCard } from './ExpandableRaceCard';
+import { DisciplineEditAccess, useResultsLocked } from '../../auth/resultsLock';
 import { DISCIPLINE_ACCENT } from '../shared/disciplineAccent';
 import { DISCIPLINE_LABELS } from '../../domain/csvExport';
 import { cheatSheetFor } from '../../domain/cheatSheets';
@@ -64,28 +65,31 @@ export function AllRacesRaceCard({
 }: AllRacesRaceCardProps) {
   const key = combinedRaceKey(discipline, spec.raceId);
   const stoppedEarly = isStoppedEarly(state);
+  // A confirmed discipline is read-only here too; officials unlock it from its own tab.
   return (
-    <div
-      data-race-key={key}
-      ref={(el) => {
-        if (el) registerCard(key, el);
-      }}
-    >
-      <ExpandableRaceCard
-        {...spec}
-        discipline={discipline}
-        isExpanded={!stoppedEarly && expandedKey === key}
-        note={state.notes[spec.raceId]}
-        onNoteChange={(id, text) => onNoteChange(discipline, id, text)}
-        // The cleared card is already the expanded one, so it stays open for re-scoring.
-        onClear={(id) => onClear(discipline, id)}
-        onExpand={() => {
-          if (stoppedEarly) return;
-          onToggle(key);
+    <DisciplineEditAccess discipline={discipline}>
+      <div
+        data-race-key={key}
+        ref={(el) => {
+          if (el) registerCard(key, el);
         }}
-        onScore={(result) => onScore(discipline, key, result)}
-      />
-    </div>
+      >
+        <ExpandableRaceCard
+          {...spec}
+          discipline={discipline}
+          isExpanded={!stoppedEarly && expandedKey === key}
+          note={state.notes[spec.raceId]}
+          onNoteChange={(id, text) => onNoteChange(discipline, id, text)}
+          // The cleared card is already the expanded one, so it stays open for re-scoring.
+          onClear={(id) => onClear(discipline, id)}
+          onExpand={() => {
+            if (stoppedEarly) return;
+            onToggle(key);
+          }}
+          onScore={(result) => onScore(discipline, key, result)}
+        />
+      </div>
+    </DisciplineEditAccess>
   );
 }
 
@@ -109,6 +113,7 @@ export function AllRacesDisciplineSection({
 }: AllRacesDisciplineSectionProps) {
   const label = DISCIPLINE_LABELS[discipline];
   const stoppedEarly = isStoppedEarly(state);
+  const locked = useResultsLocked(discipline);
 
   function renderCard(spec: CardSpec) {
     return (
@@ -212,16 +217,19 @@ export function AllRacesDisciplineSection({
   }
 
   return (
-    <section aria-label={`${COMBINED_ROUND_LABELS[round]} ${label}`}>
-      <h3
-        className={clsx(
-          'text-base font-semibold border-l-4 pl-2 mt-4 mb-2',
-          DISCIPLINE_ACCENT[discipline].heading,
-        )}
-      >
-        {label}
-      </h3>
-      {round === 'r1' ? roundOne() : round === 'r2' ? roundTwo() : finals()}
-    </section>
+    <DisciplineEditAccess discipline={discipline}>
+      <section aria-label={`${COMBINED_ROUND_LABELS[round]} ${label}`}>
+        <h3
+          className={clsx(
+            'text-base font-semibold border-l-4 pl-2 mt-4 mb-2',
+            DISCIPLINE_ACCENT[discipline].heading,
+          )}
+        >
+          {label}
+          {locked && <span className="ml-2 text-xs font-medium text-slate-600">Results confirmed</span>}
+        </h3>
+        {round === 'r1' ? roundOne() : round === 'r2' ? roundTwo() : finals()}
+      </section>
+    </DisciplineEditAccess>
   );
 }

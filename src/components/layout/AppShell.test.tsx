@@ -314,6 +314,8 @@ describe('AppShell confirmed results', () => {
     // The Teams tab follows the official's own access, not the lock.
     expect(screen.getByRole('tab', { name: 'Teams' })).toBeTruthy();
     expect(screen.getByText('Results confirmed')).toBeTruthy();
+    // A completed round folds Round 1; opening the fold is viewing, not editing.
+    fireEvent.click(screen.getByRole('button', { name: 'Round 1' }));
     const card = screen.getByLabelText(firstCardLabel());
     expect(card.getAttribute('role')).toBeNull();
     fireEvent.click(card);
