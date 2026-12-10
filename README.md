@@ -2,7 +2,7 @@
 
 A mobile-first PWA for Kings Ski Club race officials to run university dry slope parallel slalom championship rounds from a phone, replacing the cheat-sheet spreadsheet. Approved officials sign in with email and password to create and score rounds; everyone else sees rounds read-only.
 
-Live app: https://nadiaairaf.github.io/kings-races-web/
+Live app: https://races.kingsski.club/
 
 ## Features
 
@@ -101,7 +101,7 @@ npx firebase deploy --only firestore:rules --project <projectId>
 - `rules` - `pnpm test:rules` on Java 21
 - `dependency-audit` - `pnpm audit --prod --audit-level moderate`
 
-`.github/workflows/deploy.yml` publishes to GitHub Pages after CI passes on a push to `master`, or on manual dispatch. It builds with `BASE_URL=/kings-races-web/` and needs these repository variables under Settings > Secrets and variables > Actions > Variables:
+`.github/workflows/deploy.yml` publishes to GitHub Pages after CI passes on a push to `master`, or on manual dispatch. It builds at the site root (no `BASE_URL`) for the custom domain `races.kingsski.club`, and needs these repository variables under Settings > Secrets and variables > Actions > Variables:
 
 - `VITE_FIREBASE_API_KEY`
 - `VITE_FIREBASE_AUTH_DOMAIN`
@@ -109,6 +109,12 @@ npx firebase deploy --only firestore:rules --project <projectId>
 - `VITE_FIREBASE_APP_ID`
 
 The deploy fails if any of them is missing.
+
+The site is served from the custom domain `races.kingsski.club`:
+
+- The custom domain is set in Settings > Pages (Custom domain, with Enforce HTTPS). Deploys go through GitHub Actions, so there is no `CNAME` file in the repo.
+- DNS has a CNAME record `races` -> `nadiaairaf.github.io` on kingsski.club.
+- `races.kingsski.club` must be listed in Firebase Console > Authentication > Settings > Authorized domains, or sign-in fails on the live site.
 
 ## Contributing
 
