@@ -2,6 +2,7 @@ import { useCanEdit } from '../../auth/editAccess';
 import { useResultsLocked, useResultsUnlock } from '../../auth/resultsLock';
 import { useEventStore } from '../../store/eventStore';
 import type { DisciplineKey } from '../../domain/types';
+import { DISCIPLINE_LABELS } from '../../domain/csvExport';
 import { ConfirmDialog } from '../shared/ConfirmDialog';
 
 /**
@@ -16,6 +17,7 @@ export function ResultsLockBar({ discipline }: { discipline: DisciplineKey }) {
   const canEdit = useCanEdit();
   const locked = useResultsLocked(discipline);
   const { unlock, relock } = useResultsUnlock();
+  const label = DISCIPLINE_LABELS[discipline];
 
   if (phase !== 'complete') return null;
 
@@ -24,10 +26,10 @@ export function ResultsLockBar({ discipline }: { discipline: DisciplineKey }) {
     return (
       <div className="mb-4 flex items-center gap-3">
         <ConfirmDialog
-          triggerLabel="Confirm results"
-          title="Confirm these results?"
-          description="This locks this discipline's results on every device so they cannot be changed by accident. An official can still unlock it on their own device if a correction is needed."
-          confirmLabel="Confirm results"
+          triggerLabel={`Confirm ${label} results`}
+          title={`Confirm ${label} results?`}
+          description={`This locks the ${label} results on every device so they cannot be changed by accident. An official can still unlock them on their own device if a correction is needed.`}
+          confirmLabel="Confirm"
           onConfirm={() => confirmResults(discipline)}
           className="w-full"
         />
