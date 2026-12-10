@@ -556,3 +556,68 @@ describe('validateNewEvent', () => {
     expect(validateNewEvent({ name: 'R1', date: '2026-11-14', round })).toMatch(/60/);
   });
 });
+
+describe('resultsConfirmed', () => {
+  it('reads a confirmed discipline', () => {
+    const raw = { ...toFirestoreDiscipline(discipline({ phase: 'complete' })), resultsConfirmed: true };
+    expect(parseDiscipline(raw).resultsConfirmed).toBe(true);
+  });
+
+  it.each([false, 'yes', 1, null])('treats resultsConfirmed %j as not confirmed', (value) => {
+    const raw = { ...toFirestoreDiscipline(discipline({ phase: 'complete' })), resultsConfirmed: value };
+    expect(parseDiscipline(raw)).not.toHaveProperty('resultsConfirmed');
+  });
+
+  it('parses a legacy discipline without the field exactly as before', () => {
+    const state = discipline({ phase: 'complete', scores: [score('r1-1')] });
+    const parsed = parseDiscipline(toFirestoreDiscipline(state));
+    expect(parsed).toEqual(state);
+    expect(parsed).not.toHaveProperty('resultsConfirmed');
+  });
+
+  it('writes resultsConfirmed only when true', () => {
+    expect(toFirestoreDiscipline(discipline({ resultsConfirmed: true }))).toMatchObject({
+      resultsConfirmed: true,
+    });
+    expect(toFirestoreDiscipline(discipline())).not.toHaveProperty('resultsConfirmed');
+    expect(toFirestoreDiscipline(discipline({ resultsConfirmed: false }))).not.toHaveProperty(
+      'resultsConfirmed'
+    );
+  });
+
+  it('round-trips a confirmed discipline', () => {
+    const state = discipline({ phase: 'complete', resultsConfirmed: true });
+    expect(parseDiscipline(toFirestoreDiscipline(state))).toEqual(state);
+  });
+
+  it('writes no resultsConfirmed key in any discipline of a new event', () => {
+    const doc = buildNewEventDoc({ name: 'R1', date: '2026-11-14' }, 'uid', () => 'ts');
+    for (const d of Object.values(doc.disciplines)) expect(d).not.toHaveProperty('resultsConfirmed');
+  });
+
+  it('writes a confirm as its own field', () => {
+    const prev = discipline({ phase: 'complete' });
+    const next = { ...prev, resultsConfirmed: true };
+    expect(diffDiscipline(prev, next)).toEqual([{ path: ['resultsConfirmed'], value: true }]);
+  });
+
+  it('deletes the field when a discipline is unconfirmed', () => {
+    const prev = discipline({ phase: 'complete', resultsConfirmed: true });
+    const { resultsConfirmed: _omit, ...next } = prev;
+    void _omit;
+    expect(diffDiscipline(prev, next)).toEqual([{ path: ['resultsConfirmed'], value: undefined }]);
+  });
+
+  it('writes nothing for an unchanged confirm', () => {
+    const prev = discipline({ phase: 'complete', resultsConfirmed: true });
+    expect(diffDiscipline(prev, { ...prev })).toEqual([]);
+  });
+
+  it('replaces the whole discipline when a confirmed one is reset, dropping the flag', () => {
+    const prev = { ...createInitialDisciplines().mixed, resultsConfirmed: true };
+    const reset = createInitialDisciplines().mixed;
+    const changes = diffDiscipline(prev, reset);
+    expect(changes).toEqual([{ path: [], value: toFirestoreDiscipline(reset) }]);
+    expect(changes[0].value).not.toHaveProperty('resultsConfirmed');
+  });
+});

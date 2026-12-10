@@ -343,6 +343,53 @@ describe('events: field-level write shapes the app sends', () => {
     );
   });
 
+  it('can confirm results with a single resultsConfirmed field', async () => {
+    await assertSucceeds(
+      eventDoc().update(
+        new FieldPath('disciplines', 'mixed', 'resultsConfirmed'),
+        true,
+        'updatedAt',
+        serverTimestamp()
+      )
+    );
+  });
+
+  it('can delete the resultsConfirmed field', async () => {
+    await testEnv.withSecurityRulesDisabled((ctx) =>
+      ctx.firestore().doc(`events/${EVENT_ID}`).update({ 'disciplines.mixed.resultsConfirmed': true })
+    );
+    await assertSucceeds(
+      eventDoc().update(
+        new FieldPath('disciplines', 'mixed', 'resultsConfirmed'),
+        FieldValue.delete(),
+        'updatedAt',
+        serverTimestamp()
+      )
+    );
+  });
+
+  it('cannot store resultsConfirmed as a non-boolean', async () => {
+    await assertFails(
+      eventDoc().update(
+        new FieldPath('disciplines', 'mixed', 'resultsConfirmed'),
+        'yes',
+        'updatedAt',
+        serverTimestamp()
+      )
+    );
+  });
+
+  it('can still score a legacy discipline without resultsConfirmed', async () => {
+    await assertSucceeds(
+      eventDoc().update(
+        new FieldPath('disciplines', 'mixed', 'manualTiebreaks', 'A'),
+        [2, 1],
+        'updatedAt',
+        serverTimestamp()
+      )
+    );
+  });
+
   it('can write a single tie-break races field', async () => {
     await assertSucceeds(
       eventDoc().update(
@@ -472,6 +519,30 @@ describe('events: create validation', () => {
     const { disciplines: _omit, ...withoutDisciplines } = newEvent(APPROVED_UID);
     void _omit;
     await assertFails(approvedDb().collection('events').add(withoutDisciplines));
+  });
+
+  it('accepts a create with a confirmed discipline', async () => {
+    const event = newEvent(APPROVED_UID);
+    await assertSucceeds(
+      approvedDb()
+        .collection('events')
+        .add({
+          ...event,
+          disciplines: { ...event.disciplines, mixed: { ...event.disciplines.mixed, resultsConfirmed: true } },
+        })
+    );
+  });
+
+  it('rejects a create with a non-boolean resultsConfirmed', async () => {
+    const event = newEvent(APPROVED_UID);
+    await assertFails(
+      approvedDb()
+        .collection('events')
+        .add({
+          ...event,
+          disciplines: { ...event.disciplines, mixed: { ...event.disciplines.mixed, resultsConfirmed: 'yes' } },
+        })
+    );
   });
 
   it('rejects a create with a client-chosen updatedAt', async () => {
