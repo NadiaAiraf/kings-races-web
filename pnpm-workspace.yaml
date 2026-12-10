@@ -6,9 +6,6 @@ minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   # GHSA-gg6h-894w-4m9c fix, published 2026-10-28. Remove once it is 7 days old.
   - re2js@2.9.1
-  # websocket-driver advisories fixed in 0.8.2, published 2026-11-28. Remove once
-  # it is 7 days old (2026-12-05).
-  - websocket-driver@0.8.2
 
 # Single source for the Vite range, shared by package.json and the override
 # below (pnpm deprecated the "$vite" override reference in favour of catalogs).
@@ -32,12 +29,13 @@ overrides:
   # @firebase/firestore; patched in 2.9.1.
   # Remove when @firebase/firestore depends on re2js >=2.9.1.
   re2js: ^2.9.1
-  # GHSA-7487-9gcw-9w8w, GHSA-v674-7268-hvqh, GHSA-j7r2-xppq-m353 and others
-  # (denial of service, memory exhaustion) - transitive via firebase >
-  # @firebase/database > faye-websocket (Realtime Database, unused here);
-  # patched in 0.8.2. faye-websocket accepts >=0.5.1.
-  # Remove when faye-websocket depends on websocket-driver >=0.8.2.
-  websocket-driver: 0.8.2
+  # GHSA-7487-9gcw-9w8w, GHSA-v674-7268-hvqh, GHSA-j7r2-xppq-m353,
+  # GHSA-mxfr-rg9v-vp3c, GHSA-pgmr-8h6h-x8vv and others (denial of service,
+  # memory exhaustion) - transitive via firebase > @firebase/database >
+  # faye-websocket (Realtime Database, unused here); patched in 0.8.3.
+  # faye-websocket accepts >=0.8.0.
+  # Remove when faye-websocket depends on websocket-driver >=0.8.3.
+  websocket-driver: 0.8.3
 
 # Packages with install scripts. Every entry is false: none is needed here.
 allowBuilds:
